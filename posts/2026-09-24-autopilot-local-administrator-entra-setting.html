@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="robots" content="index,follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entra adds the user to local Administrators, Autopilot removes them again. Which profile wins, the combo that skips provisioning, and how to audit it.">
+    <meta name="author" content="Philipp Schmidt">
+    <meta name="keywords" content="Windows Autopilot local administrator, Autopilot user account type standard, registering user is added as local administrator, Entra local administrator settings, Autopilot device preparation known issue, provisioning skipped Autopilot, Autopilot profile priority oldest profile, Local user group membership Intune, enableGlobalAdmins, azureADJoin localAdmins registeringUsers, Endpoint Privilege Management standard user">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Windows Autopilot Local Admin: Which Setting Actually Wins">
+    <meta property="og:description" content="Entra adds the user to local Administrators, Autopilot removes them again. Which profile wins, the combo that skips provisioning, and how to audit it.">
+    <meta property="og:image" content="https://endlesstech.blog/assets/images/autopilot-local-admin/autopilot-local-admin-hero.svg">
+    <meta property="og:url" content="https://endlesstech.blog/posts/2026-09-24-autopilot-local-administrator-entra-setting.html">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Windows Autopilot Local Admin: Which Setting Actually Wins">
+    <meta name="twitter:description" content="Entra adds the user to local Administrators, Autopilot removes them again. Which profile wins, the combo that skips provisioning, and how to audit it.">
+    <meta name="twitter:image" content="https://endlesstech.blog/assets/images/autopilot-local-admin/autopilot-local-admin-hero.svg">
+
+    <title>Windows Autopilot Local Admin: Which Setting Actually Wins</title>
+
+    <link rel="alternate" type="application/rss+xml" title="EndlessTech Blog RSS Feed" href="https://endlesstech.blog/feed.xml">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/blog-post.css">
+
+    <link rel="canonical" href="https://endlesstech.blog/posts/2026-09-24-autopilot-local-administrator-entra-setting.html" />
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="../index.html" class="logo">
+                <img src="../assets/images/logo.webp" alt="Philipp Schmidt - Secure. Scalable. Simple M365.">
+            </a>
+            <nav class="nav" id="nav">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#blog" class="active">Blog</a>
+                <a href="../about.html">About</a>
+                <a href="https://easym365.de" target="_blank" rel="noopener noreferrer">Website</a>
+            </nav>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="post-full">
+            <header class="post-full-header">
+                <h1 class="post-full-title">Windows Autopilot Local Admin: Which Setting Actually Wins</h1>
+                <div class="post-full-meta">
+                    <time datetime="2026-09-24">September 2026</time> &bull; By Philipp Schmidt
+                </div>
+                <div class="post-tags"><span class="tag">Intune</span><span class="tag">Autopilot</span><span class="tag">Entra ID</span><span class="tag">Least Privilege</span><span class="tag">Windows 11</span></div>
+            </header>
+
+            <figure class="post-full-image">
+                <img src="../assets/images/autopilot-local-admin/autopilot-local-admin-hero.svg" alt="Timeline of local administrator rights during Windows Autopilot: Entra join adds the user to the Administrators group, the Autopilot profile removes the user again, and an Intune Account protection policy sets the final membership after OOBE">
+            </figure>
+
+            <section class="post-full-content">
+                <div class="post-content">
+
+                    <p>A tenant handover, forty new notebooks, and a helpdesk that could not install a printer driver on any of them. The Entra setting looked right. <em>Registering user is added as local administrator on the device during Microsoft Entra join</em> was set to <strong>All</strong>, verified twice, screenshot in the ticket. Every device still came up with the first user as a standard account, with no error in OOBE and nothing in the Intune deployment report that pointed at a cause.</p>
+
+                    <p>The answer was a deployment profile created two years earlier with <em>User account type: Standard</em>. That part is unremarkable. What is worth an article is the mechanism underneath: the two settings are not competing votes on the same question, the widely repeated explanation of the order is wrong, and one particular combination does something considerably worse than granting the wrong rights.</p>
+
+                    <div class="post-tldr">
+                        <h2>In short</h2>
+                        <p><strong>Entra adds, Autopilot removes.</strong> During the Entra join the registering user is placed in the local Administrators group; the Autopilot profile takes that membership away again if it says standard user. <strong>Two of the three supported routes to a standard user require the Autopilot profile to be set to Administrator.</strong> <strong>Standard user plus an Entra setting of Selected or None skips provisioning</strong> on Autopilot device preparation, and the user reaches a working desktop without the apps. With classic deployment profiles, a conflict is resolved in favour of the <strong>oldest created profile</strong>, not the newest or the highest priority. The only lever that reaches devices already in the field is the Intune <strong>Local user group membership</strong> policy.</p>
+                    </div>
+
+                    <nav class="post-toc" aria-label="Table of contents">
+                        <h2>On this page</h2>
+                        <ol>
+                            <li><a href="#three-levers">Three levers on one group</a></li>
+                            <li><a href="#order">What actually happens at Entra join</a></li>
+                            <li><a href="#diagnose">Telling the two causes apart</a></li>
+                            <li><a href="#matrix">The five supported combinations</a></li>
+                            <li><a href="#known-issue">When provisioning is skipped</a></li>
+                            <li><a href="#which-profile">Which profile wins</a></li>
+                            <li><a href="#modes">Mode by mode</a></li>
+                            <li><a href="#audit">Auditing all three levers with Graph</a></li>
+                            <li><a href="#after-oobe">After OOBE: rewriting the group</a></li>
+                            <li><a href="#global-admins">Global admins on every device</a></li>
+                            <li><a href="#epm">Making standard user survivable</a></li>
+                            <li><a href="#verification">A lab run that settles it</a></li>
+                            <li><a href="#undocumented">What Microsoft has not documented</a></li>
+                            <li><a href="#faq">Frequently Asked Questions</a></li>
+                        </ol>
+                    </nav>
+
+                    <h2 id="three-levers">Three levers on one group</h2>
+
+                    <p>Local administrator rights on a Microsoft Entra joined Windows device are decided in three separate places, owned by three different admin roles, in two different portals.</p>
+
+                    <p>The first is tenant-wide and lives in Entra ID under <strong>Devices &gt; All devices &gt; Device settings</strong>, in the <em>Local administrator settings</em> block. The setting <em>Registering user is added as local administrator on the device during Microsoft Entra join</em> has three states, <strong>All</strong>, <strong>Selected</strong> and <strong>None</strong>. Microsoft is precise about its scope: it affects local Administrators group membership only, it assigns no directory role, and it does not add the user to the Microsoft Entra Joined Device Local Administrator role. In Graph it is <code>azureADJoin.localAdmins.registeringUsers</code> on the device registration policy.</p>
+
+                    <p>The second is the enrollment profile, either a classic Autopilot deployment profile or an Autopilot device preparation policy, where the field is called <em>User account type</em> with the values Administrator and Standard user.</p>
+
+                    <p>The third runs after everything else has finished: an Intune <em>Local user group membership</em> policy under Endpoint Security, which rewrites the group on a schedule that has nothing to do with OOBE.</p>
+
+                    <p>Two constraints are worth pinning down before going further. Everything in this article applies to <strong>Microsoft Entra joined</strong> devices. Microsoft states explicitly that the local administrators guidance does not apply to Microsoft Entra hybrid joined devices, where the on-premises side owns that group. And the additions made by Entra happen <strong>during the join operation only</strong>. Change the setting afterwards and devices already joined keep exactly what they were given.</p>
+
+                    <h2 id="order">What actually happens at Entra join</h2>
+
+                    <p>At join time, Entra adds three security principals to the local Administrators group: the <strong>Microsoft Entra Joined Device Local Administrator</strong> role, the <strong>Global Administrator</strong> role, and the user performing the join.</p>
+
+                    <p>The explanation that circulates in forum threads is that Autopilot runs during OOBE, the Entra join comes afterwards, and the profile therefore wins. Plausible, repeated everywhere, and backwards. Microsoft's device preparation workflow documentation lists the sequence, and step three reads:</p>
+
+                    <blockquote>When the device is joined to Microsoft Entra ID during the first step, the user is automatically added to the local <strong>Administrators</strong> group on the device. If the user account is configured as a standard user, the setting is enforced by removing the user out of the <strong>Administrators</strong> group.</blockquote>
+
+                    <p>The policy configuration page says the same thing from the other direction: by default the user is added to the Administrator group on enrollment, and if <em>User account type</em> is set to Standard User, the deployment ensures the user is removed from that group before the deployment completes, before the user is signed in and reaches the desktop.</p>
+
+                    <p>Entra grants the membership. Autopilot revokes it. The profile reverses an elevation rather than preventing one, and that distinction is the whole reason the rest of this article exists.</p>
+
+                    <p>One boundary needs stating plainly, because most write-ups blur it. That wording is documented for <strong>Autopilot device preparation</strong>. For classic deployment profiles, the documentation says only that choosing Administrator adds the user to the local Admin group and that the user is not enabled as the built-in administrator account. Whether classic performs the same add-then-remove is a reasonable inference from the same platform behaviour, and it is not written down. Measure it before you build a runbook on it.</p>
+
+                    <h2 id="diagnose">Telling the two causes apart</h2>
+
+                    <p>Under the documented mechanic, a user who ends up standard has taken one of two very different paths, and the ticket looks identical either way.</p>
+
+                    <ul>
+                        <li>The account was briefly in the Administrators group and was then removed. The Autopilot profile is the cause, and the fix is in the profile or its assignment.</li>
+                        <li>The account was never in the group. The Entra setting is on <strong>Selected</strong> or <strong>None</strong> and this user is not in scope, and the fix is in the device registration policy.</li>
+                    </ul>
+
+                    <p>What separates them is the transition, not the end state, so the evidence has to come from provisioning time. Four sources are worth knowing, in rising order of effort.</p>
+
+                    <p><strong>The event log on the device.</strong> Autopilot writes to <em>Applications and Services Logs &gt; Microsoft &gt; Windows &gt; ModernDeployment-Diagnostics-Provider &gt; Autopilot</em>. This is where the profile settings that the device actually received show up, which answers a question the Intune blade cannot: not which profile you assigned, but which one arrived.</p>
+
+                    <p><strong>The diagnostics page during OOBE.</strong> On Windows 11, in user-driven mode, signed in with a work or school account, <kbd>CTRL</kbd> + <kbd>SHIFT</kbd> + <kbd>D</kbd> opens the Windows Autopilot diagnostics page with deployment info and an export button. It has to be switched on beforehand in the ESP profile: <em>Show app and profile configuration progress</em> set to Yes, and <em>Turn on log collection and diagnostics page for end users</em> set to Yes. Turning this on before a rollout costs nothing and saves the trip back to the site.</p>
+
+                    <p><strong>The MDM diagnostics cab.</strong> <kbd>Shift</kbd> + <kbd>F10</kbd> during OOBE gives you a command prompt:</p>
+
+<pre><code>%windir%\system32\mdmdiagnosticstool.exe -area Autopilot;DeviceEnrollment -cab %temp%\autopilot-logs.cab</code></pre>
+
+                    <p>The cab contains <code>microsoft-windows-moderndeployment-diagnostics-provider-autopilot.evtx</code> and the registry dump, which together tell you what the device was told to do.</p>
+
+                    <p><strong>The community parser.</strong> Microsoft's own troubleshooting guidance points at the <code>Get-AutopilotDiagnostics</code> script from the PowerShell Gallery to read that cab in a form a human can scan:</p>
+
+<pre><code>Install-Script -Name Get-AutopilotDiagnostics -Force
+Get-AutopilotDiagnostics -CABFile C:\temp\autopilot-logs.cab</code></pre>
+
+                    <p>Diagnostics are also collected automatically when an Autopilot deployment fails, provided <code>lgmsapeweu.blob.core.windows.net</code> is reachable from the network, and they are kept for 28 days. A deployment that quietly succeeds with the wrong outcome does not trigger that collection, which is exactly the case discussed in the next two sections.</p>
+
+                    <h2 id="matrix">The five supported combinations</h2>
+
+                    <p>Microsoft documents five supported combinations of the Entra setting and the device preparation <em>User account type</em>. Three of them produce a standard user, two produce a local administrator, and the distribution is not what anyone guesses.</p>
+
+                    <figure class="post-content-image">
+                        <img src="../assets/images/autopilot-local-admin/autopilot-local-admin-matrix.svg" alt="Matrix of the five supported combinations of the Entra local administrator setting and the Autopilot device preparation user account type, showing three routes to a standard user and two routes to an administrator">
+                        <figcaption>Two of the three supported routes to a standard user require the Autopilot profile to say Administrator.</figcaption>
+                    </figure>
+
+                    <table>
+                        <thead>
+                            <tr><th>Intent</th><th>Entra: Local administrator settings</th><th>Autopilot: User account type</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Standard user, option 1</td><td>None</td><td>Administrator</td></tr>
+                            <tr><td>Standard user, option 2</td><td>Selected, user not selected</td><td>Administrator</td></tr>
+                            <tr><td>Standard user, option 3</td><td>All</td><td>Standard user</td></tr>
+                            <tr><td>Administrator, option 1</td><td>All</td><td>Administrator</td></tr>
+                            <tr><td>Administrator, option 2</td><td>Selected, user selected</td><td>Administrator</td></tr>
+                        </tbody>
+                    </table>
+
+                    <p>Setting the profile to Administrator in order to get a standard user reads like a documentation bug on first pass. It follows directly from the order: Entra has to be permitted to perform the elevation so that the Autopilot enforcement has something to strip away. Take the elevation away at the Entra layer and simultaneously ask the profile to remove it, and the two mechanisms are no longer cooperating.</p>
+
+                    <h2 id="known-issue">When provisioning is skipped</h2>
+
+                    <p>The failure mode for that unsupported pairing is not a permissions mistake. Microsoft's device preparation known-issues page, added June 2024 and still listed, describes it as a compatibility problem between the two settings:</p>
+
+                    <blockquote>Specifically, when the Windows Autopilot device preparation policy <strong>User account type</strong> setting is set to <strong>Standard user</strong> and the Microsoft Entra ID setting [&hellip;] is set to either <strong>Selected</strong> or <strong>None</strong>, provisioning gets skipped during a Windows Autopilot device preparation deployment. This settings conflict leads to a scenario where users could reach the desktop without having the expected applications installed.</blockquote>
+
+                    <p>Consider what that looks like at a desk. The device finishes. The user signs in. The desktop appears. The line-of-business application that provisioning was supposed to install is missing, the technician who handed the device over has already left, and nothing in the process raised a flag. In a fleet rollout you find out days later through a support queue, and by then the affected devices are indistinguishable from the healthy ones without a per-device check.</p>
+
+                    <p>The population that walks into this is the security-conscious one. An admin who wants standard users, finds two switches that both say standard, and sets both, has landed on precisely the unsupported combination. The safest-looking configuration is the broken one.</p>
+
+                    <p>Scope, again honestly: this known issue is documented for Autopilot device preparation. It is not documented for classic deployment profiles, and I have not measured whether classic behaves the same way.</p>
+
+                    <h2 id="which-profile">Which profile wins</h2>
+
+                    <p>Back to the forty notebooks. The old profile did not win because someone had promoted it, and the two enrollment technologies resolve conflicts in completely different ways.</p>
+
+                    <p><strong>Classic Autopilot deployment profiles have no priority list.</strong> Microsoft's rule: if a group is assigned to multiple Windows Autopilot profiles, the device receives the <em>oldest created profile</em> to resolve the conflict. If no other profile applies and a default profile exists, meaning any Autopilot profile assigned to all devices, that default is applied. A device in a security group with no profile assignment also receives the default profile targeted at all devices.</p>
+
+                    <p>Read that once more in the context of an inherited tenant. The profile least likely to reflect current intent is the one the platform structurally favours. Creation date, not correctness, decides.</p>
+
+                    <p><strong>Autopilot device preparation policies do have priorities.</strong> Under <em>Enroll devices &gt; Windows enrollment &gt; Device preparation policies</em> there is a Priority column; the highest priority sits at the top of the list with the smallest number, and you reorder by dragging. If multiple device preparation policies are deployed to a user, the highest priority one applies.</p>
+
+                    <p>Carrying the mental model from one to the other is an easy and expensive mistake. It is also worth remembering that a device already registered in classic Autopilot ignores device preparation policies entirely, which I covered in the <a href="2026-09-22-windows-autopilot-v1-vs-v2-technical-guide.html">Autopilot V1 vs V2 guide</a>.</p>
+
+                    <h2 id="modes">Mode by mode</h2>
+
+                    <p>The <em>User account type</em> field does not behave identically across deployment modes, and two of them remove the choice from you.</p>
+
+                    <table>
+                        <thead>
+                            <tr><th>Mode</th><th>User account type</th><th>What to watch</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>User-driven, Entra join (classic)</td><td>Administrator or Standard</td><td>Interacts with the Entra setting; conflict resolved by oldest profile</td></tr>
+                            <tr><td>User-driven, Entra hybrid join</td><td>Administrator or Standard</td><td>The Entra local administrators guidance does not apply to hybrid joined devices</td></tr>
+                            <tr><td>Pre-provisioned deployment</td><td>Administrator or Standard</td><td>Technician phase runs before any user is assigned; the choice applies to the end user</td></tr>
+                            <tr><td>Self-deploying</td><td>Standard, greyed out, cannot be changed</td><td>No user is assigned at all; Entra join only, TPM 2.0 attestation required</td></tr>
+                            <tr><td>Device preparation</td><td>Administrator or Standard</td><td>The five-combination matrix and the skipped-provisioning known issue apply here</td></tr>
+                        </tbody>
+                    </table>
+
+                    <p>Self-deploying mode is the clean case and the useful reference point. There is no registering user, so there is no one for Entra to elevate, and the profile field is locked to Standard because the question does not arise. Kiosks and shared devices are simple here for a structural reason, not a lucky one.</p>
+
+                    <h2 id="audit">Auditing all three levers with Graph</h2>
+
+                    <p>Clicking through three blades to answer one question does not scale past the first tenant. Both tenant-wide settings sit on the device registration policy, and the profile inventory that decides the classic conflict is two properties on the Autopilot profile resource.</p>
+
+<pre><code>Connect-MgGraph -Scopes "Policy.Read.All","DeviceManagementServiceConfig.Read.All"
+
+# Lever 1 and lever 3: tenant-wide device registration policy
+$policy = Invoke-MgGraphRequest -Method GET -Uri "v1.0/policies/deviceRegistrationPolicy"
+$policy.azureADJoin.localAdmins | ConvertTo-Json -Depth 4</code></pre>
+
+                    <p>Two properties matter in that output. <code>registeringUsers</code> carries a derived type that maps to the portal states: <code>allDeviceRegistrationMembership</code> is All, <code>noDeviceRegistrationMembership</code> is None, and <code>enumeratedDeviceRegistrationMembership</code> is Selected, in which case it also carries the users and groups in scope. <code>enableGlobalAdmins</code> is the global administrator question covered further down.</p>
+
+<pre><code># Lever 2: every classic Autopilot profile, sorted by the field that decides conflicts
+$profiles = Invoke-MgGraphRequest -Method GET `
+    -Uri "v1.0/deviceManagement/windowsAutopilotDeploymentProfiles"
+
+$profiles.value | ForEach-Object {
+    [pscustomobject]@{
+        Name     = $_.displayName
+        Created  = $_.createdDateTime
+        UserType = $_.outOfBoxExperienceSetting.userType
+        DeviceType = $_.deviceType
+    }
+} | Sort-Object Created | Format-Table -AutoSize</code></pre>
+
+                    <p>Sorting by <code>createdDateTime</code> rather than by name puts the profile that wins conflicts at the top of your own output, which is the point of the exercise. <code>userType</code> returns <code>administrator</code> or <code>standard</code>, and the documented default is <code>administrator</code>. Note that the older <code>outOfBoxExperienceSettings</code> property, plural, has been deprecated since May 2024 in favour of <code>outOfBoxExperienceSetting</code>; older scripts still reading the plural form will keep working for now and are worth updating.</p>
+
+                    <p>Assignments live on the <code>assignments</code> relationship of each profile, so a complete audit expands that too. In a tenant with more than a handful of profiles, the interesting output is not a list of profiles, it is a list of groups that appear in more than one assignment.</p>
+
+                    <h2 id="after-oobe">After OOBE: rewriting the group</h2>
+
+                    <p>Everything discussed so far fires once, during provisioning. For devices already deployed, and for cleaning up whatever earlier configurations left behind, the lever is <strong>Endpoint Security &gt; Account protection &gt; Create Policy &gt; Windows &gt; Local user group membership</strong>. It drives the <code>LocalUsersAndGroups</code> policy CSP on Windows 10 20H2 and later and on Windows 11.</p>
+
+                    <p>Three actions are available, and the third is the one that matters:</p>
+
+                    <ul>
+                        <li><strong>Add (Update)</strong> adds members and leaves everyone else in place.</li>
+                        <li><strong>Remove (Update)</strong> removes the named members and leaves everyone else in place.</li>
+                        <li><strong>Add (Replace)</strong> behaves like a Restricted Group. Anyone not named in the policy is removed from the group.</li>
+                    </ul>
+
+                    <p>Microsoft's own tutorial for moving users from administrator to standard user uses Add (Replace) on the Administrators group with User selection type <em>Manual</em>, listing the SIDs of the Global Administrator and Microsoft Entra Joined Device Local Administrator roles. On an Entra joined device you find those SIDs in <code>lusrmgr.msc</code>; they start with <code>S-1-12-1-</code>.</p>
+
+                    <p>Four details will bite you if you skip them:</p>
+
+                    <ul>
+                        <li>If the same group is targeted by both a Replace and an Update action, Replace wins, and Intune does not report that as a conflict. Two policies that look independent are not.</li>
+                        <li>Only one <code>LocalUsersAndGroups</code> policy can apply to a device. A second one produces a conflict in Intune rather than a merge.</li>
+                        <li>Microsoft Entra groups deployed through this policy do not apply to remote desktop connections. For RDP permissions you have to add the individual user's SID.</li>
+                        <li>Removing the built-in Administrator SID from the built-in Administrators group is blocked at the OS level and fails with <code>ERROR_SPECIAL_ACCOUNT</code> (0x55b). When using Replace on that group, include the built-in Administrator SID.</li>
+                    </ul>
+
+                    <p>This policy does not replace getting the first two levers right. It is the layer that catches what they already got wrong, and it is the only one of the three that reaches your existing fleet.</p>
+
+                    <h2 id="global-admins">Global admins on every device</h2>
+
+                    <p>The Global Administrator role lands in the local Administrators group of every Entra joined device by default. In Graph the switch is <code>azureADJoin.localAdmins.enableGlobalAdmins</code>, documented as follows:</p>
+
+                    <blockquote>Indicates whether global administrators are local administrators on all Microsoft Entra-joined devices. This setting only applies to future registrations. Default is <code>true</code>.</blockquote>
+
+                    <p>A Global Admin who is simultaneously a local administrator on every workstation in the company is a lateral movement path with a directory role attached to it, and it is the kind of finding that shows up in an assessment long after everyone stopped thinking about device settings. The two clauses in that sentence from the documentation both matter: the default is on, and turning it off only affects future registrations. Existing devices keep what they were given at join time, and those you clean up with the Account protection policy above.</p>
+
+                    <p>The neighbouring setting, <em>Additional local administrators on Microsoft Entra joined devices</em>, assigns the Microsoft Entra Joined Device Local Administrator role. It is tenant-wide, cannot be scoped to a subset of devices, and requires Entra ID P1 or P2. Its timing is its own trap: on a device where the user is already signed in, elevation or revocation takes effect only after Entra issues a new Primary Refresh Token, which can take up to four hours, <em>and</em> the user signs out and back in. Locking and unlocking does not count. Users granted through this role are not listed in the local group at all; the permission arrives through the PRT. For a user who has never signed in to that device, the rights apply immediately at first sign-in.</p>
+
+                    <h2 id="epm">Making standard user survivable</h2>
+
+                    <p>Getting all three levers to agree on standard user is a configuration exercise. Keeping it that way once people need to install a printer driver is a different problem, and it is the reason most standard-user projects quietly reverse.</p>
+
+                    <p>Intune Endpoint Privilege Management is the piece that makes the target state hold. Users run as standard accounts, and specific IT-approved binaries elevate on demand under policy, with every elevation logged. It covers <code>.exe</code>, <code>.msi</code> and <code>.ps1</code> files, supports rules matched on file hash, publisher certificate or path, and offers automatic, user-confirmed and support-approved elevation. It is an Intune add-on requiring a licence beyond Intune Plan 1 or Plan 2, either standalone or as part of the Intune Suite.</p>
+
+                    <p>Two facts save time in planning. EPM does not manage elevation requests from users who are already local administrators; matching files simply launch as they always did and are reported as unmanaged elevations, which makes the audit phase useful before any rights are taken away. And Microsoft's own deployment path pairs EPM with the Local user group membership policy rather than treating them as alternatives: audit first, identify personas, build rules, monitor, then move users out of the Administrators group.</p>
+
+                    <h2 id="verification">A lab run that settles it</h2>
+
+                    <p>Everything above can be confirmed in one afternoon with one device and a demo tenant, and doing so is worth more than any article, including this one.</p>
+
+                    <ol>
+                        <li>Enable the diagnostics page in the ESP profile before the first run, so that every subsequent run is observable without a USB stick.</li>
+                        <li>Run one deployment in the supported standard-user configuration: Entra on <strong>All</strong>, profile on <strong>Standard user</strong>. Capture the cab and confirm the membership transition in the Autopilot event log.</li>
+                        <li>Run one deployment in the unsupported pairing on device preparation: Entra on <strong>None</strong>, profile on <strong>Standard user</strong>. Check whether the assigned apps arrive on the desktop, not just whether the deployment reports success.</li>
+                        <li>Repeat the second run with a classic deployment profile instead. This is the open question the documentation does not answer, and the result is worth writing down for your own runbook.</li>
+                        <li>Create a second classic profile assigned to the same group, then confirm which one the device reports having received. The event log names it.</li>
+                    </ol>
+
+                    <p>Record the Windows build for every run. Provisioning behaviour has changed between builds before, and a finding without a build number ages badly.</p>
+
+                    <h2 id="undocumented">What Microsoft has not documented</h2>
+
+                    <p>Four gaps are worth stating rather than papering over, because each one is a place where confident-sounding advice usually starts.</p>
+
+                    <ul>
+                        <li>Whether the add-then-remove mechanic applies to classic deployment profiles. Documented for device preparation only.</li>
+                        <li>Whether the skipped-provisioning known issue applies to classic deployment profiles. Documented for device preparation only.</li>
+                        <li>Which specific event records the removal from the Administrators group. Microsoft names the log, not an event ID, and what you see depends on the Windows build.</li>
+                        <li>The exact portal label of the global administrator switch. The Graph property <code>enableGlobalAdmins</code> is documented; the UI wording in Device settings is not, and portal labels change more often than API properties.</li>
+                    </ul>
+
+                    <h2 id="faq">Frequently Asked Questions</h2>
+
+                    <h3>Does the Autopilot profile override the Entra local administrator setting?</h3>
+                    <p>Not as a value comparison. Entra adds the registering user to the local Administrators group during the join, and Autopilot removes that user afterwards if the profile is set to standard user. The result looks like an override because Autopilot acts later in the sequence.</p>
+
+                    <h3>Why is my Autopilot user not a local admin even though Entra is set to All?</h3>
+                    <p>Most often an Autopilot profile with User account type set to Standard is still assigned. With classic deployment profiles, a group assigned to several profiles resolves to the oldest created profile, so a legacy profile can outrank the one you built last month.</p>
+
+                    <h3>Why does Autopilot skip provisioning when I set everything to standard user?</h3>
+                    <p>On Autopilot device preparation, User account type set to Standard user combined with the Entra setting on Selected or None is a documented known issue. Provisioning is skipped and the user can reach the desktop without the expected applications installed.</p>
+
+                    <h3>Which Autopilot profile applies when a device is in several groups?</h3>
+                    <p>For classic deployment profiles, the oldest created profile wins, and a profile assigned to all devices acts as the default when nothing else applies. Autopilot device preparation policies use an explicit Priority column instead, where the smallest number wins.</p>
+
+                    <h3>How do I remove local admin rights on devices that are already deployed?</h3>
+                    <p>Use Intune under Endpoint Security, Account protection, Local user group membership, with the Add (Replace) action on the Administrators group. It works like a Restricted Group and removes anyone not named in the policy. Only one such policy can apply per device.</p>
+
+                    <h3>Are global administrators local admins on every Entra joined device?</h3>
+                    <p>By default yes. The behaviour is controlled by <code>azureADJoin.localAdmins.enableGlobalAdmins</code> in the device registration policy, it defaults to true, and changing it applies only to future registrations.</p>
+
+                    <h3>Does any of this apply to Microsoft Entra hybrid joined devices?</h3>
+                    <p>No. Microsoft states that the local administrators guidance for Entra joined devices does not apply to hybrid joined devices, where group membership comes from the on-premises side.</p>
+
+                    <hr>
+                    <h3>References</h3>
+                    <ol class="post-references">
+                        <li><a href="https://learn.microsoft.com/en-us/autopilot/device-preparation/known-issues" target="_blank" rel="noopener noreferrer">Microsoft Learn: Windows Autopilot device preparation known issues</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/autopilot/device-preparation/tutorial/user-driven/entra-join-workflow" target="_blank" rel="noopener noreferrer">Microsoft Learn: Device preparation user-driven Microsoft Entra join process</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/autopilot/device-preparation/tutorial/user-driven/entra-join-autopilot-policy" target="_blank" rel="noopener noreferrer">Microsoft Learn: Create a Windows Autopilot device preparation policy</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/autopilot/profiles" target="_blank" rel="noopener noreferrer">Microsoft Learn: Configure Windows Autopilot profiles (profile priority)</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/autopilot/device-preparation/troubleshooting-faq" target="_blank" rel="noopener noreferrer">Microsoft Learn: Device preparation troubleshooting FAQ</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/autopilot/troubleshooting-faq" target="_blank" rel="noopener noreferrer">Microsoft Learn: Windows Autopilot troubleshooting FAQ</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/autopilot/tutorial/self-deploying/self-deploying-autopilot-profile" target="_blank" rel="noopener noreferrer">Microsoft Learn: Create and assign a self-deploying Autopilot profile</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/entra/identity/devices/assign-local-admin" target="_blank" rel="noopener noreferrer">Microsoft Learn: Manage the local administrators group on Entra joined devices</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/entra/identity/devices/manage-device-identities" target="_blank" rel="noopener noreferrer">Microsoft Learn: Manage device identities (device settings)</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/graph/api/resources/localadminsettings" target="_blank" rel="noopener noreferrer">Microsoft Graph: localAdminSettings resource type</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/graph/api/resources/intune-shared-windowsautopilotdeploymentprofile" target="_blank" rel="noopener noreferrer">Microsoft Graph: windowsAutopilotDeploymentProfile resource type</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/account-protection" target="_blank" rel="noopener noreferrer">Microsoft Learn: Account protection policy for endpoint security in Intune</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-localusersandgroups" target="_blank" rel="noopener noreferrer">Microsoft Learn: Policy CSP LocalUsersAndGroups</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/intune/epm/tutorial-admin-to-standard-user" target="_blank" rel="noopener noreferrer">Microsoft Learn: Use EPM to transition users from administrator to standard user</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/intune/epm/overview" target="_blank" rel="noopener noreferrer">Microsoft Learn: Endpoint Privilege Management overview</a></li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="author-bio">
+                <img src="../assets/images/cloudknox-author.webp" alt="Philipp Schmidt - Microsoft 365 Security Consultant - easyM365.de" class="author-avatar" loading="lazy">
+                <div class="author-info">
+                    <h3>Philipp Schmidt</h3>
+                    <p>IT consultant specializing in Microsoft 365, Security, and Zero Trust architecture. Helping SMBs build secure, scalable, and simple cloud solutions.</p>
+                    <p><strong>Zero Trust. Zero Drama. Zero Bullshit.</strong></p>
+                    <p><a href="https://easym365.de" target="_blank" rel="noopener noreferrer">Learn more: https://easym365.de</a></p>
+                </div>
+            </section>
+        </article>
+        <div id="post-navigation"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Philipp Schmidt. All rights reserved.</p>
+            <p>Secure. Scalable. Simple M365.</p>
+            <div class="footer-links">
+                <a href="https://easym365.de" target="_blank" rel="noopener noreferrer">Website</a>
+                <a href="https://www.linkedin.com/in/pschmidt3010" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/farpoint-tech" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById("menu-toggle");
+        const nav = document.getElementById("nav");
+        menuToggle.addEventListener("click", () => { nav.classList.toggle("active"); });
+    </script>
+    <script src="../assets/js/post-navigation.js"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Windows Autopilot Local Admin: Which Setting Actually Wins",
+  "description": "Entra adds the user to local Administrators, Autopilot removes them again. Which profile wins, the combo that skips provisioning, and how to audit it.",
+  "image": "https://endlesstech.blog/assets/images/autopilot-local-admin/autopilot-local-admin-hero.svg",
+  "author": {
+    "@type": "Person",
+    "name": "Philipp Schmidt",
+    "url": "https://easym365.de"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EndlessTech Blog"
+  },
+  "datePublished": "2026-09-24",
+  "dateModified": "2026-09-24",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://endlesstech.blog/posts/2026-09-24-autopilot-local-administrator-entra-setting.html"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the Autopilot profile override the Entra local administrator setting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not as a value comparison. Entra adds the registering user to the local Administrators group during the join, and Autopilot removes that user afterwards if the profile is set to standard user. The result looks like an override because Autopilot acts later in the sequence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my Autopilot user not a local admin even though Entra is set to All?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most often an Autopilot profile with User account type set to Standard is still assigned. With classic deployment profiles, a group assigned to several profiles resolves to the oldest created profile, so a legacy profile can outrank the one you built last month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Autopilot skip provisioning when I set everything to standard user?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Autopilot device preparation, User account type set to Standard user combined with the Entra setting on Selected or None is a documented known issue. Provisioning is skipped and the user can reach the desktop without the expected applications installed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Autopilot profile applies when a device is in several groups?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For classic deployment profiles, the oldest created profile wins, and a profile assigned to all devices acts as the default when nothing else applies. Autopilot device preparation policies use an explicit Priority column instead, where the smallest number wins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I remove local admin rights on devices that are already deployed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use Intune under Endpoint Security, Account protection, Local user group membership, with the Add (Replace) action on the Administrators group. It works like a Restricted Group and removes anyone not named in the policy. Only one such policy can apply per device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are global administrators local admins on every Entra joined device?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default yes. The behaviour is controlled by azureADJoin.localAdmins.enableGlobalAdmins in the device registration policy, it defaults to true, and changing it applies only to future registrations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does any of this apply to Microsoft Entra hybrid joined devices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Microsoft states that the local administrators guidance for Entra joined devices does not apply to hybrid joined devices, where group membership comes from the on-premises side."
+      }
+    }
+  ]
+}
+    </script>
+</body>
+</html>

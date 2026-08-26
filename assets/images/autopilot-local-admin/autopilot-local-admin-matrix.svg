@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-label="Matrix of the five supported combinations of the Entra local administrator setting and the Autopilot device preparation user account type, showing three routes to a standard user and two routes to an administrator">
+  <rect width="1000" height="560" fill="#FFFFFF"/>
+  <text x="40" y="52" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="700" fill="#1A2338">Supported combinations (Autopilot device preparation)</text>
+  <text x="40" y="82" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#5A6478">Two of the three routes to a standard user require the profile to say Administrator</text>
+
+  <rect x="40" y="110" width="330" height="52" fill="#1A2338"/>
+  <rect x="370" y="110" width="300" height="52" fill="#1A2338"/>
+  <rect x="670" y="110" width="290" height="52" fill="#1A2338"/>
+  <text x="60" y="142" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Entra: Registering user is local admin</text>
+  <text x="390" y="142" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Autopilot: User account type</text>
+  <text x="690" y="142" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Result on the device</text>
+
+  <g font-family="Inter, system-ui, sans-serif" font-size="17" fill="#1A2338">
+    <rect x="40" y="162" width="920" height="58" fill="#F2F6FF"/>
+    <text x="60" y="197">None</text>
+    <text x="390" y="197">Administrator</text>
+    <text x="690" y="197" fill="#1F6F3D" font-weight="700">Standard user</text>
+
+    <rect x="40" y="220" width="920" height="58" fill="#FFFFFF"/>
+    <text x="60" y="255">Selected, user not selected</text>
+    <text x="390" y="255">Administrator</text>
+    <text x="690" y="255" fill="#1F6F3D" font-weight="700">Standard user</text>
+
+    <rect x="40" y="278" width="920" height="58" fill="#F2F6FF"/>
+    <text x="60" y="313">All</text>
+    <text x="390" y="313">Standard user</text>
+    <text x="690" y="313" fill="#1F6F3D" font-weight="700">Standard user</text>
+
+    <rect x="40" y="336" width="920" height="58" fill="#FFFFFF"/>
+    <text x="60" y="371">All</text>
+    <text x="390" y="371">Administrator</text>
+    <text x="690" y="371" fill="#8A4B00" font-weight="700">Local administrator</text>
+
+    <rect x="40" y="394" width="920" height="58" fill="#F2F6FF"/>
+    <text x="60" y="429">Selected, user selected</text>
+    <text x="390" y="429">Administrator</text>
+    <text x="690" y="429" fill="#8A4B00" font-weight="700">Local administrator</text>
+  </g>
+
+  <rect x="40" y="470" width="920" height="60" rx="8" fill="#FFF4E0" stroke="#FFB84D" stroke-width="2"/>
+  <text x="62" y="497" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#7A4A00">Not on this list: Standard user + Entra set to Selected or None</text>
+  <text x="62" y="519" font-family="Inter, system-ui, sans-serif" font-size="16" fill="#7A4A00">That combination skips provisioning. The user reaches the desktop without the expected apps.</text>
+
+  <line x1="40" y1="162" x2="960" y2="162" stroke="#D9DFEC"/>
+  <line x1="40" y1="220" x2="960" y2="220" stroke="#D9DFEC"/>
+  <line x1="40" y1="278" x2="960" y2="278" stroke="#D9DFEC"/>
+  <line x1="40" y1="336" x2="960" y2="336" stroke="#D9DFEC"/>
+  <line x1="40" y1="394" x2="960" y2="394" stroke="#D9DFEC"/>
+  <line x1="40" y1="452" x2="960" y2="452" stroke="#D9DFEC"/>
+</svg>
