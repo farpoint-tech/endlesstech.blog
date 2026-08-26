@@ -131,7 +131,9 @@
 
                     <p><strong>The event log on the device.</strong> Autopilot writes to <em>Applications and Services Logs &gt; Microsoft &gt; Windows &gt; ModernDeployment-Diagnostics-Provider &gt; Autopilot</em>. This is where the profile settings that the device actually received show up, which answers a question the Intune blade cannot: not which profile you assigned, but which one arrived.</p>
 
-                    <p><strong>The diagnostics page during OOBE.</strong> On Windows 11, in user-driven mode, signed in with a work or school account, <kbd>CTRL</kbd> + <kbd>SHIFT</kbd> + <kbd>D</kbd> opens the Windows Autopilot diagnostics page with deployment info and an export button. It has to be switched on beforehand in the ESP profile: <em>Show app and profile configuration progress</em> set to Yes, and <em>Turn on log collection and diagnostics page for end users</em> set to Yes. Turning this on before a rollout costs nothing and saves the trip back to the site.</p>
+                    <p><strong>The diagnostics page during OOBE.</strong> On Windows 11, in user-driven mode, signed in with a work or school account, <kbd>CTRL</kbd> + <kbd>SHIFT</kbd> + <kbd>D</kbd> opens the Windows Autopilot diagnostics page with deployment info and an export button. It has to be switched on beforehand in the ESP profile: <em>Show app and profile configuration progress</em> set to Yes, and <em>Turn on log collection and diagnostics page for end users</em> set to Yes.</p>
+
+                    <p>That dependency limits where this helps. Autopilot device preparation does not use the Enrollment Status Page at all, so there is no ESP profile to enable it in. Microsoft turns that into a diagnostic in its own right: if an ESP appears during what you believe is a device preparation deployment, the device is not running one. It is registered as a classic Autopilot device or has a classic profile assigned, and Autopilot profiles take precedence over device preparation policies.</p>
 
                     <p><strong>The MDM diagnostics cab.</strong> <kbd>Shift</kbd> + <kbd>F10</kbd> during OOBE gives you a command prompt:</p>
 
@@ -192,6 +194,8 @@ Get-AutopilotDiagnostics -CABFile C:\temp\autopilot-logs.cab</code></pre>
 
                     <p><strong>Autopilot device preparation policies do have priorities.</strong> Under <em>Enroll devices &gt; Windows enrollment &gt; Device preparation policies</em> there is a Priority column; the highest priority sits at the top of the list with the smallest number, and you reorder by dragging. If multiple device preparation policies are deployed to a user, the highest priority one applies.</p>
 
+                    <p>One more property of classic profiles belongs next to this, because it decides what fixing the profile actually achieves. Changes to a deployment profile apply to devices assigned to it, but the updated profile does not reach a device that is already enrolled in Intune until that device is reset and enrolled again. Correcting the profile repairs your next rollout. It does nothing for the machines already on desks, which is why the third lever exists.</p>
+
                     <p>Carrying the mental model from one to the other is an easy and expensive mistake. It is also worth remembering that a device already registered in classic Autopilot ignores device preparation policies entirely, which I covered in the <a href="2026-09-22-windows-autopilot-v1-vs-v2-technical-guide.html">Autopilot V1 vs V2 guide</a>.</p>
 
                     <h2 id="modes">Mode by mode</h2>
@@ -217,7 +221,7 @@ Get-AutopilotDiagnostics -CABFile C:\temp\autopilot-logs.cab</code></pre>
 
                     <p>Clicking through three blades to answer one question does not scale past the first tenant. Both tenant-wide settings sit on the device registration policy, and the profile inventory that decides the classic conflict is two properties on the Autopilot profile resource.</p>
 
-<pre><code>Connect-MgGraph -Scopes "Policy.Read.All","DeviceManagementServiceConfig.Read.All"
+<pre><code>Connect-MgGraph -Scopes "Policy.Read.DeviceConfiguration","DeviceManagementServiceConfig.Read.All"
 
 # Lever 1 and lever 3: tenant-wide device registration policy
 $policy = Invoke-MgGraphRequest -Method GET -Uri "v1.0/policies/deviceRegistrationPolicy"
@@ -226,8 +230,9 @@ $policy.azureADJoin.localAdmins | ConvertTo-Json -Depth 4</code></pre>
                     <p>Two properties matter in that output. <code>registeringUsers</code> carries a derived type that maps to the portal states: <code>allDeviceRegistrationMembership</code> is All, <code>noDeviceRegistrationMembership</code> is None, and <code>enumeratedDeviceRegistrationMembership</code> is Selected, in which case it also carries the users and groups in scope. <code>enableGlobalAdmins</code> is the global administrator question covered further down.</p>
 
 <pre><code># Lever 2: every classic Autopilot profile, sorted by the field that decides conflicts
+# Note: the Autopilot profile resource is documented under /beta only
 $profiles = Invoke-MgGraphRequest -Method GET `
-    -Uri "v1.0/deviceManagement/windowsAutopilotDeploymentProfiles"
+    -Uri "beta/deviceManagement/windowsAutopilotDeploymentProfiles"
 
 $profiles.value | ForEach-Object {
     [pscustomobject]@{
@@ -237,6 +242,8 @@ $profiles.value | ForEach-Object {
         DeviceType = $_.deviceType
     }
 } | Sort-Object Created | Format-Table -AutoSize</code></pre>
+
+                    <p>The endpoint deserves a word of warning. Microsoft documents the Autopilot deployment profile resource and its list operation under <code>/beta</code> only, and beta APIs change more often than v1.0 ones, so treat this as a reporting script rather than something to build automation on. The device registration policy in the first snippet is a documented v1.0 API and needs no such caveat. If you would rather not touch Graph at all, the portal shows the same date: open the profile under Windows enrollment, Deployment Profiles, and read <em>Created</em> in the Essentials block.</p>
 
                     <p>Sorting by <code>createdDateTime</code> rather than by name puts the profile that wins conflicts at the top of your own output, which is the point of the exercise. <code>userType</code> returns <code>administrator</code> or <code>standard</code>, and the documented default is <code>administrator</code>. Note that the older <code>outOfBoxExperienceSettings</code> property, plural, has been deprecated since May 2024 in favour of <code>outOfBoxExperienceSetting</code>; older scripts still reading the plural form will keep working for now and are worth updating.</p>
 
@@ -264,6 +271,8 @@ $profiles.value | ForEach-Object {
                         <li>Microsoft Entra groups deployed through this policy do not apply to remote desktop connections. For RDP permissions you have to add the individual user's SID.</li>
                         <li>Removing the built-in Administrator SID from the built-in Administrators group is blocked at the OS level and fails with <code>ERROR_SPECIAL_ACCOUNT</code> (0x55b). When using Replace on that group, include the built-in Administrator SID.</li>
                     </ul>
+
+                    <p>Two further limits are worth knowing before you design around Entra groups. Windows sign-in evaluates at most 20 groups for administrator rights, so Microsoft recommends no more than 20 Entra groups per device and no more than 20 group memberships per user, nested groups included. And to confirm what actually landed on a device, open Event Viewer at <em>Applications and Services Logs &gt; Microsoft &gt; Windows &gt; DeviceManagement-Enterprise-Diagnostics-Provider &gt; Admin</em> and search for <code>LocalUsersAndGroups</code>.</p>
 
                     <p>This policy does not replace getting the first two levers right. It is the layer that catches what they already got wrong, and it is the only one of the three that reaches your existing fleet.</p>
 
