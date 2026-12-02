@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
-    <!-- RELEASE-GATE: flip to "index,follow" when this post goes live -->
-    <meta name="robots" content="noindex,nofollow">
+    <meta name="robots" content="index, follow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Entra adds the user to local Administrators, Autopilot removes them again. Which profile wins, the combo that skips provisioning, and how to audit it.">
     <meta name="author" content="Philipp Schmidt">
@@ -15,7 +14,7 @@
     <meta property="og:title" content="Windows Autopilot Local Admin: Which Setting Actually Wins">
     <meta property="og:description" content="Entra adds the user to local Administrators, Autopilot removes them again. Which profile wins, the combo that skips provisioning, and how to audit it.">
     <meta property="og:image" content="https://endlesstech.blog/assets/images/autopilot-local-admin/autopilot-local-admin-hero.svg">
-    <meta property="og:url" content="https://endlesstech.blog/posts/2026-09-24-autopilot-local-administrator-entra-setting.html">
+    <meta property="og:url" content="https://endlesstech.blog/posts/2026-12-08-autopilot-local-administrator-entra-setting.html">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +28,7 @@
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/blog-post.css">
 
-    <link rel="canonical" href="https://endlesstech.blog/posts/2026-09-24-autopilot-local-administrator-entra-setting.html" />
+    <link rel="canonical" href="https://endlesstech.blog/posts/2026-12-08-autopilot-local-administrator-entra-setting.html" />
 </head>
 <body>
     <header class="header">
@@ -52,7 +51,7 @@
             <header class="post-full-header">
                 <h1 class="post-full-title">Windows Autopilot Local Admin: Which Setting Actually Wins</h1>
                 <div class="post-full-meta">
-                    <time datetime="2026-09-24">September 2026</time> &bull; By Philipp Schmidt
+                    <time datetime="2026-12-08">December 2026</time> &bull; By Philipp Schmidt
                 </div>
                 <div class="post-tags"><span class="tag">Intune</span><span class="tag">Autopilot</span><span class="tag">Entra ID</span><span class="tag">Least Privilege</span><span class="tag">Windows 11</span></div>
             </header>
@@ -128,9 +127,9 @@
                         <li>The account was never in the group. The Entra setting is on <strong>Selected</strong> or <strong>None</strong> and this user is not in scope, and the fix is in the device registration policy.</li>
                     </ul>
 
-                    <p>What separates them is the transition, not the end state, so the evidence has to come from provisioning time. Four sources are worth knowing, in rising order of effort.</p>
+                    <p>Only the transition separates them, since the end state is identical, so the evidence has to come from provisioning time. Four sources are worth knowing, in rising order of effort.</p>
 
-                    <p><strong>The event log on the device.</strong> Autopilot writes to <em>Applications and Services Logs &gt; Microsoft &gt; Windows &gt; ModernDeployment-Diagnostics-Provider &gt; Autopilot</em>. This is where the profile settings that the device actually received show up, which answers a question the Intune blade cannot: not which profile you assigned, but which one arrived.</p>
+                    <p><strong>The event log on the device.</strong> Autopilot writes to <em>Applications and Services Logs &gt; Microsoft &gt; Windows &gt; ModernDeployment-Diagnostics-Provider &gt; Autopilot</em>. This is where the profile settings that the device actually received show up, which answers a question the Intune blade cannot: which profile actually arrived on the device, as opposed to the one you assigned. The same data sits in the registry under <code>HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot</code>, where the <code>CloudAssignedOobeConfig</code> bitmap carries the flag <code>OobeUserNotLocalAdmin</code> (value 2) when the received profile says standard user.</p>
 
                     <p><strong>The diagnostics page during OOBE.</strong> On Windows 11, in user-driven mode, signed in with a work or school account, <kbd>CTRL</kbd> + <kbd>SHIFT</kbd> + <kbd>D</kbd> opens the Windows Autopilot diagnostics page with deployment info and an export button. It has to be switched on beforehand in the ESP profile: <em>Show app and profile configuration progress</em> set to Yes, and <em>Turn on log collection and diagnostics page for end users</em> set to Yes.</p>
 
@@ -175,11 +174,11 @@ Get-AutopilotDiagnostics -CABFile C:\temp\autopilot-logs.cab</code></pre>
 
                     <h2 id="known-issue">When provisioning is skipped</h2>
 
-                    <p>The failure mode for that unsupported pairing is not a permissions mistake. Microsoft's device preparation known-issues page, added June 2024 and still listed, describes it as a compatibility problem between the two settings:</p>
+                    <p>The failure mode for that unsupported pairing goes well beyond wrong permissions. Microsoft's device preparation known-issues page, added June 2024 and still listed, describes it as a compatibility problem between the two settings:</p>
 
                     <blockquote>Specifically, when the Windows Autopilot device preparation policy <strong>User account type</strong> setting is set to <strong>Standard user</strong> and the Microsoft Entra ID setting [&hellip;] is set to either <strong>Selected</strong> or <strong>None</strong>, provisioning gets skipped during a Windows Autopilot device preparation deployment. This settings conflict leads to a scenario where users could reach the desktop without having the expected applications installed.</blockquote>
 
-                    <p>Consider what that looks like at a desk. The device finishes. The user signs in. The desktop appears. The line-of-business application that provisioning was supposed to install is missing, the technician who handed the device over has already left, and nothing in the process raised a flag. In a fleet rollout you find out days later through a support queue, and by then the affected devices are indistinguishable from the healthy ones without a per-device check.</p>
+                    <p>Consider what that looks like at a desk. The device finishes, the user signs in and the desktop appears. The line-of-business application that provisioning was supposed to install is missing, the technician who handed the device over has already left, and nothing in the process raised a flag. In a fleet rollout you find out days later through a support queue, and by then the affected devices are indistinguishable from the healthy ones without a per-device check.</p>
 
                     <p>The population that walks into this is the security-conscious one. An admin who wants standard users, finds two switches that both say standard, and sets both, has landed on precisely the unsupported combination. The safest-looking configuration is the broken one.</p>
 
@@ -191,7 +190,7 @@ Get-AutopilotDiagnostics -CABFile C:\temp\autopilot-logs.cab</code></pre>
 
                     <p><strong>Classic Autopilot deployment profiles have no priority list.</strong> Microsoft's rule: if a group is assigned to multiple Windows Autopilot profiles, the device receives the <em>oldest created profile</em> to resolve the conflict. If no other profile applies and a default profile exists, meaning any Autopilot profile assigned to all devices, that default is applied. A device in a security group with no profile assignment also receives the default profile targeted at all devices.</p>
 
-                    <p>Read that once more in the context of an inherited tenant. The profile least likely to reflect current intent is the one the platform structurally favours. Creation date, not correctness, decides.</p>
+                    <p>Read that once more in the context of an inherited tenant. The profile least likely to reflect current intent is the one the platform structurally favours. The creation date decides, and nobody checks it.</p>
 
                     <p><strong>Autopilot device preparation policies do have priorities.</strong> Under <em>Enroll devices &gt; Windows enrollment &gt; Device preparation policies</em> there is a Priority column; the highest priority sits at the top of the list with the smallest number, and you reorder by dragging. If multiple device preparation policies are deployed to a user, the highest priority one applies.</p>
 
@@ -216,7 +215,7 @@ Get-AutopilotDiagnostics -CABFile C:\temp\autopilot-logs.cab</code></pre>
                         </tbody>
                     </table>
 
-                    <p>Self-deploying mode is the clean case and the useful reference point. There is no registering user, so there is no one for Entra to elevate, and the profile field is locked to Standard because the question does not arise. Kiosks and shared devices are simple here for a structural reason, not a lucky one.</p>
+                    <p>Self-deploying mode is the clean case and the useful reference point. There is no registering user, so there is no one for Entra to elevate, and the profile field is locked to Standard because the question does not arise. Kiosks and shared devices are simple here by design.</p>
 
                     <h2 id="audit">Auditing all three levers with Graph</h2>
 
@@ -224,7 +223,7 @@ Get-AutopilotDiagnostics -CABFile C:\temp\autopilot-logs.cab</code></pre>
 
 <pre><code>Connect-MgGraph -Scopes "Policy.Read.DeviceConfiguration","DeviceManagementServiceConfig.Read.All"
 
-# Lever 1 and lever 3: tenant-wide device registration policy
+# Lever 1 plus the global admin switch: tenant-wide device registration policy
 $policy = Invoke-MgGraphRequest -Method GET -Uri "v1.0/policies/deviceRegistrationPolicy"
 $policy.azureADJoin.localAdmins | ConvertTo-Json -Depth 4</code></pre>
 
@@ -248,7 +247,7 @@ $profiles.value | ForEach-Object {
 
                     <p>Sorting by <code>createdDateTime</code> rather than by name puts the profile that wins conflicts at the top of your own output, which is the point of the exercise. <code>userType</code> returns <code>administrator</code> or <code>standard</code>, and the documented default is <code>administrator</code>. Note that the older <code>outOfBoxExperienceSettings</code> property, plural, has been deprecated since May 2024 in favour of <code>outOfBoxExperienceSetting</code>; older scripts still reading the plural form will keep working for now and are worth updating.</p>
 
-                    <p>Assignments live on the <code>assignments</code> relationship of each profile, so a complete audit expands that too. In a tenant with more than a handful of profiles, the interesting output is not a list of profiles, it is a list of groups that appear in more than one assignment.</p>
+                    <p>Assignments live on the <code>assignments</code> relationship of each profile, so a complete audit expands that too. In a tenant with more than a handful of profiles, the output worth reading is the list of groups that appear in more than one assignment.</p>
 
                     <h2 id="after-oobe">After OOBE: rewriting the group</h2>
 
@@ -291,7 +290,7 @@ $profiles.value | ForEach-Object {
 
                     <p>Getting all three levers to agree on standard user is a configuration exercise. Keeping it that way once people need to install a printer driver is a different problem, and it is the reason most standard-user projects quietly reverse.</p>
 
-                    <p>Intune Endpoint Privilege Management is the piece that makes the target state hold. Users run as standard accounts, and specific IT-approved binaries elevate on demand under policy, with every elevation logged. It covers <code>.exe</code>, <code>.msi</code> and <code>.ps1</code> files, supports rules matched on file hash, publisher certificate or path, and offers automatic, user-confirmed and support-approved elevation. It is an Intune add-on requiring a licence beyond Intune Plan 1 or Plan 2, either standalone or as part of the Intune Suite.</p>
+                    <p>Intune Endpoint Privilege Management is the piece that makes the target state hold. Users run as standard accounts, and specific IT-approved binaries elevate on demand under policy, with every elevation logged. It covers <code>.exe</code>, <code>.msi</code> and <code>.ps1</code> files, supports rules matched on file hash, publisher certificate or path, and offers automatic, user-confirmed and support-approved elevation. It needs a licence beyond Intune Plan 1 or Plan 2. Since July 2026 Microsoft 365 E5 and E7 include it; on other plans it is a standalone add-on or part of the Intune Suite.</p>
 
                     <p>Two facts save time in planning. EPM does not manage elevation requests from users who are already local administrators; matching files simply launch as they always did and are reported as unmanaged elevations, which makes the audit phase useful before any rights are taken away. And Microsoft's own deployment path pairs EPM with the Local user group membership policy rather than treating them as alternatives: audit first, identify personas, build rules, monitor, then move users out of the Administrators group.</p>
 
@@ -412,10 +411,10 @@ $profiles.value | ForEach-Object {
     "@type": "Organization",
     "name": "EndlessTech Blog"
   },
-  "datePublished": "2026-09-24",
-  "dateModified": "2026-09-24",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
   "inLanguage": "en",
-  "mainEntityOfPage": "https://endlesstech.blog/posts/2026-09-24-autopilot-local-administrator-entra-setting.html"
+  "mainEntityOfPage": "https://endlesstech.blog/posts/2026-12-08-autopilot-local-administrator-entra-setting.html"
 }
     </script>
     <script type="application/ld+json">
