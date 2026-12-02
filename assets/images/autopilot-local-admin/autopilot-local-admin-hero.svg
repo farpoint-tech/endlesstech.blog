@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Timeline of local administrator rights during Windows Autopilot: Entra join adds the user to the Administrators group, the Autopilot profile removes the user again, and an Intune Account protection policy sets the final membership after OOBE">
+  <rect width="1200" height="630" fill="#0E1526"/>
+  <text x="60" y="82" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">Who decides local admin on an Autopilot device</text>
+  <text x="60" y="122" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#9AA7BF">Three levers, one group, and nothing that warns you when they disagree</text>
+
+  <line x1="90" y1="330" x2="1110" y2="330" stroke="#2B3A55" stroke-width="4"/>
+
+  <!-- Step 1 -->
+  <circle cx="190" cy="330" r="18" fill="#3366FF"/>
+  <text x="190" y="337" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="190" y="230" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Entra join</text>
+  <text x="190" y="260" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" fill="#00D9FF">user ADDED to</text>
+  <text x="190" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" fill="#00D9FF">Administrators</text>
+  <text x="190" y="392" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#9AA7BF">Registering user</text>
+  <text x="190" y="414" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#9AA7BF">= All / Selected / None</text>
+
+  <!-- Step 2 -->
+  <circle cx="500" cy="330" r="18" fill="#3366FF"/>
+  <text x="500" y="337" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="500" y="230" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Autopilot enforcement</text>
+  <text x="500" y="260" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" fill="#FF8A5C">user REMOVED again</text>
+  <text x="500" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" fill="#FF8A5C">if profile = Standard</text>
+  <text x="500" y="392" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#9AA7BF">User account type</text>
+  <text x="500" y="414" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#9AA7BF">= Administrator / Standard</text>
+
+  <!-- Step 3 -->
+  <circle cx="830" cy="330" r="18" fill="#3366FF"/>
+  <text x="830" y="337" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="830" y="230" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Desktop reached</text>
+  <text x="830" y="260" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" fill="#FFB84D">membership is now</text>
+  <text x="830" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" fill="#FFB84D">whatever survived</text>
+
+  <!-- Step 4 -->
+  <circle cx="1080" cy="330" r="18" fill="#FFB84D"/>
+  <text x="1080" y="337" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0E1526">4</text>
+  <text x="1080" y="392" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#9AA7BF">Account protection</text>
+  <text x="1080" y="414" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#9AA7BF">Add (Replace)</text>
+  <text x="1080" y="230" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">After OOBE</text>
+  <text x="1080" y="260" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" fill="#FFB84D">Intune rewrites</text>
+  <text x="1080" y="284" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" fill="#FFB84D">the group</text>
+
+  <rect x="90" y="490" width="1020" height="72" rx="10" fill="#16203A" stroke="#2B3A55" stroke-width="2"/>
+  <text x="120" y="522" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">Block step 1 and ask for step 2 at the same time</text>
+  <text x="120" y="548" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#FF8A5C">and device preparation skips provisioning entirely. No error is shown.</text>
+</svg>
