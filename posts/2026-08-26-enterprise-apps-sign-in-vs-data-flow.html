@@ -90,7 +90,7 @@
 
                     <p>When a user opens an app and consents to it reading their calendar, the app requests a token on that user's behalf. That is a delegated flow, and it produces exactly what you expect: a sign-in event with a username attached, visible in the sign-in logs, filterable, obvious.</p>
 
-                    <p>When a daemon, a sync job or a backup tool authenticates with a client secret or certificate, there is no user in the transaction at all. The app presents its own credentials and receives a token scoped to application permissions — <code>Mail.Read.All</code>, <code>Files.Read.All</code>, <code>Directory.Read.All</code>. Those tokens are the ones that matter most from a blast-radius perspective, because they are not limited to one person's mailbox. They are limited to nothing.</p>
+                    <p>When a daemon, a sync job or a backup tool authenticates with a client secret or certificate, there is no user in the transaction at all. The app presents its own credentials and receives a token scoped to application permissions — <code>Mail.Read</code>, <code>Files.Read.All</code>, <code>Directory.Read.All</code>. Granted as an application permission, <code>Mail.Read</code> already covers every mailbox in the tenant. Those tokens are the ones that matter most from a blast-radius perspective, because they are not limited to one person's mailbox. They are limited to nothing.</p>
 
                     <p>Both are recorded. They are just recorded as different sign-in event types, and the default view of the sign-in logs does not put them side by side. So the mental model most of us carry — "no sign-in means nobody uses it" — quietly maps onto only half the picture.</p>
 
@@ -138,7 +138,7 @@
                         </thead>
                         <tbody>
                             <tr><td><strong>In use</strong></td><td>Critical. Needs a named owner and a documented purpose, today.</td><td>Fine. Revisit on schedule.</td></tr>
-                            <tr><td><strong>Idle</strong></td><td>Remove. A dormant app holding <code>Mail.ReadWrite.All</code> is a credential waiting to be found.</td><td>Housekeeping. Low urgency, low risk.</td></tr>
+                            <tr><td><strong>Idle</strong></td><td>Remove. A dormant app holding <code>Mail.ReadWrite</code> as an application permission is a credential waiting to be found.</td><td>Housekeeping. Low urgency, low risk.</td></tr>
                         </tbody>
                     </table>
 
@@ -231,7 +231,7 @@
     "name": "EndlessTech Blog"
   },
   "datePublished": "2026-08-26",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-02",
   "inLanguage": "en",
   "mainEntityOfPage": "https://endlesstech.blog/posts/2026-08-26-enterprise-apps-sign-in-vs-data-flow.html"
 }

@@ -98,7 +98,7 @@
 <p>Two things follow that are easy to miss. First, the window is platform behaviour that no policy setting controls. The Graph resource that models the authentication-context rule on a role policy exposes <code>claimValue</code>, <code>id</code>, <code>isEnabled</code> and <code>target</code>. There is no timer to shorten, no flag to disable. Second, the same Graph resource confirms that a role binds to exactly one authentication-context claim value, so you cannot stack two contexts on one role to force a second evaluation.</p>
 
 <h2 id="every-time">Why &ldquo;Every Time&rdquo; Does Not Close It</h2>
-<p>The instinctive fix is to set sign-in frequency to <em>Every time</em> on the Conditional Access policy that backs the authentication context. It is still the right setting, and the tightest documented window available, but it does not do what its name suggests.</p>
+<p>The instinctive fix is to set sign-in frequency to <em>Every time</em> on the Conditional Access policy that backs the authentication context. It is still the setting Microsoft recommends for PIM activation, but it does not do what its name suggests. Learn also documents a newer control, <em>Every time strict</em> (preview), with a 10-second freshness window. It only works for applications whose own session logic requests a new token for the sensitive action, and Microsoft warns against applying it to Office 365 apps, so it is no drop-in replacement here.</p>
 <p>Learn documents a clock-skew tolerance for <em>Every time</em>, and it is explicitly cross-policy:</p>
 <blockquote>The system accounts for five minutes of clock skew when every time is selected in policy, so users aren't prompted more often than once every five minutes. If the user completes MFA in the last 5 minutes and encounters another Conditional Access policy that requires reauthentication, we don't prompt the user.</blockquote>
 <p>So <em>Every time</em> means at most once every five minutes, across policies. That alone puts an eight-minute gap out of reach on the 10-minute window and inside reach on nothing useful.</p>
@@ -119,7 +119,7 @@
 <h2 id="what-holds">What Holds Until the Docs Reconcile</h2>
 <p>None of this makes the tiered model pointless. It makes the enforcement narrower than the diagram, so build for the narrower version:</p>
 <ul>
-    <li>Keep <em>Every time</em> on the authentication-context policy. It is still the tightest documented setting, as long as you write down that it means once every five minutes rather than every request.</li>
+    <li>Keep <em>Every time</em> on the authentication-context policy. It is still the setting Microsoft recommends for PIM activation, as long as you write down that it means once every five minutes rather than every request.</li>
     <li>Add the second Conditional Access policy on the directory role or admin persona, with the custom authentication strength and the AAGUID allow-list. The built-in phishing-resistant MFA strength also accepts Windows Hello for Business and certificate-based authentication, which is not the same control as one approved key model.</li>
     <li>Verify at instantiation that both policies are enabled, not in report-only, not in pilot, and that no eligible user sits in an exclusion group.</li>
     <li>Target eligible users with the auth-context policy, never the PIM group.</li>
@@ -156,7 +156,7 @@
                     <h3>Does PIM really skip the authentication prompt for a second role activation?</h3>
                     <p>Microsoft documents a 10-minute reauthentication window: after a user reauthenticates for one role activation, activating another role inside that window does not prompt again. The window spans Entra ID roles, Azure resource roles and PIM for Groups, so a lower-tier activation can open it for a higher-tier one.</p>
                     <h3>Does sign-in frequency set to Every time override the PIM 10-minute window?</h3>
-                    <p>Microsoft recommends it for that purpose but does not document that it overrides the window. <em>Every time</em> also carries its own documented five-minute clock-skew tolerance that applies across policies, and it forces reauthentication only when the session is actually evaluated. It remains the tightest available setting, but it is not a guarantee of a prompt at every activation.</p>
+                    <p>Microsoft recommends it for that purpose but does not document that it overrides the window. <em>Every time</em> also carries its own documented five-minute clock-skew tolerance that applies across policies, and it forces reauthentication only when the session is actually evaluated. It remains the recommended setting for PIM activation, but it is not a guarantee of a prompt at every activation.</p>
                     <h3>How do I prove a hardware key was actually used for a Tier 0 elevation?</h3>
                     <p>Correlate the PIM audit event for the activation with the sign-in log entry for the same session and check which authentication method and requirement were satisfied. The activation prompt is not evidence &mdash; in the case that matters, no prompt appears at all.</p>
                     </section>
@@ -212,7 +212,7 @@
     "name": "EndlessTech Blog"
   },
   "datePublished": "2026-08-24",
-  "dateModified": "2026-08-24",
+  "dateModified": "2026-12-02",
   "mainEntityOfPage": "https://endlesstech.blog/posts/2026-08-24-pim-10-minute-window-tier-0-hardware-key.html"
 }
     </script>
@@ -234,7 +234,7 @@
       "name": "Does sign-in frequency set to Every time override the PIM 10-minute window?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Microsoft recommends it for that purpose but does not document that it overrides the window. Every time also carries its own documented five-minute clock-skew tolerance that applies across policies, and it forces reauthentication only when the session is actually evaluated. It remains the tightest available setting, but it is not a guarantee of a prompt at every activation."
+        "text": "Microsoft recommends it for that purpose but does not document that it overrides the window. Every time also carries its own documented five-minute clock-skew tolerance that applies across policies, and it forces reauthentication only when the session is actually evaluated. It remains the recommended setting for PIM activation, but it is not a guarantee of a prompt at every activation."
       }
     },
     {
