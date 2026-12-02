@@ -88,9 +88,9 @@
 
                     <h2>How to Find Vulnerable Templates in Your Environment</h2>
 
-                    <p>There is a supported way to do this that most people don't know about. Defender for Identity ships a built-in ESC1 security posture assessment. With a sensor deployed on the AD CS server, open Microsoft Secure Score, go to <strong>Recommended actions</strong>, and look for <em>Prevent users to request a certificate valid for arbitrary users based on the certificate template (ESC1)</em>. The <strong>Exposed entities</strong> pane lists every affected template in the environment. Microsoft documents the same assessment series for ESC2, ESC3, ESC4, ESC6, ESC7, ESC8, ESC11 and ESC15&mdash;so once the sensor is there, you get the whole family, not just ESC1.</p>
+                    <p>There is a supported way to do this that most people don't know about. Defender for Identity ships a built-in ESC1 security posture assessment. With a Defender for Identity licence, open Microsoft Secure Score, go to <strong>Recommended actions</strong>, and look for <em>Prevent users to request a certificate valid for arbitrary users based on the certificate template (ESC1)</em>. The <strong>Exposed entities</strong> pane lists every affected template in the environment. Microsoft documents further assessments for ESC2, ESC3, ESC4, ESC6, ESC7, ESC8, ESC11 and ESC15. The certificate template checks work for any tenant with AD CS. The certificate authority checks such as ESC6, and the ESC15 check, need a Defender for Identity sensor on the AD CS server.</p>
 
-                    <p>Without that sensor, do it by hand in the Certificate Templates console (<code>certtmpl.msc</code>) on the issuing CA. For every template, check three tabs:</p>
+                    <p>Without Defender for Identity, do it by hand in the Certificate Templates console (<code>certtmpl.msc</code>) on the issuing CA. For every template, check three tabs:</p>
 
                     <ul>
                         <li><strong>Subject Name</strong> &mdash; is <em>Supply in the request</em> selected?</li>
@@ -127,7 +127,7 @@ net stop certsvc &amp; net start certsvc</code></pre>
 
                     <h2>The Broader Context</h2>
 
-                    <p>ESC1 is documented in the <em>Certified Pre-Owned</em> research by SpecterOps, and Microsoft documents the whole ESC1&ndash;ESC15 series itself in the Defender for Identity security posture assessments. The tooling to exploit it&mdash;Certipy, among others&mdash;is publicly available and not complicated to use. Any attacker who has landed on a single endpoint will run this check as a standard step. If the template is there, they will use it.</p>
+                    <p>ESC1 is documented in the <em>Certified Pre-Owned</em> research by SpecterOps, and Microsoft covers ESC1 and several related ESC findings in the Defender for Identity security posture assessments. The tooling to exploit it&mdash;Certipy, among others&mdash;is publicly available and not complicated to use. Any attacker who has landed on a single endpoint will run this check as a standard step. If the template is there, they will use it.</p>
 
                     <p>The AD CS role is frequently treated as infrastructure that "just works." It does&mdash;until it doesn't. Adding a quarterly AD CS audit to your client review process takes, in my experience, about 20 minutes per tenant and surfaces misconfigurations before attackers do. Combine this with a broader <a href="2025-10-24-getting-started-with-zero-trust.html">Zero Trust</a> posture to minimize the blast radius of any single compromised identity.</p>
 
@@ -138,7 +138,7 @@ net stop certsvc &amp; net start certsvc</code></pre>
                     <h2>Action Items</h2>
 
                     <ul>
-                        <li>Run the ESC1 audit on every client tenant with AD CS deployed &mdash; Secure Score if a Defender for Identity sensor is on the AD CS server, <code>certtmpl.msc</code> by hand if not</li>
+                        <li>Run the ESC1 audit on every client tenant with AD CS deployed &mdash; Secure Score if you have Defender for Identity, <code>certtmpl.msc</code> by hand if not</li>
                         <li>Remove Domain Users/Domain Computers from enrollment rights on authentication-capable <em>Supply in the request</em> templates</li>
                         <li>Scope the NDES server authentication template to the NDES computer account; scope the SCEP template to the NDES application pool account, the Certificate Connector service account, and Read for Intune admins</li>
                         <li>Publish only templates with active, documented use cases</li>
@@ -194,7 +194,7 @@ net stop certsvc &amp; net start certsvc</code></pre>
       "author": { "@type": "Person", "name": "Philipp Schmidt", "url": "https://easym365.de" },
       "publisher": { "@type": "Organization", "name": "EndlessTech Blog" },
       "datePublished": "2026-06-22",
-      "dateModified": "2026-09-05",
+      "dateModified": "2026-12-02",
       "mainEntityOfPage": "https://endlesstech.blog/posts/2026-06-22-ad-cs-esc1-default-misconfiguration-domain-admin.html"
     }
     </script>
@@ -204,7 +204,7 @@ net stop certsvc &amp; net start certsvc</code></pre>
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "What is the AD CS ESC1 vulnerability?", "acceptedAnswer": { "@type": "Answer", "text": "ESC1 is a misconfiguration in Active Directory Certificate Services where a certificate template has Supply in the request enabled, overly broad enrollment rights (e.g., Domain Users), and an EKU that permits authentication such as Client Authentication, Smartcard logon, PKINIT client authentication or Any purpose, with no Manager approval or authorized-signature requirement in place. This allows any unprivileged domain user to request a certificate impersonating any other identity, including Domain Admins, and authenticate via PKINIT." } },
-        { "@type": "Question", "name": "How do I check if my environment is vulnerable to ESC1?", "acceptedAnswer": { "@type": "Answer", "text": "If you run a Defender for Identity sensor on the AD CS server, open Microsoft Secure Score and look for the recommended action 'Prevent users to request a certificate valid for arbitrary users based on the certificate template (ESC1)'; the Exposed entities pane lists every affected template. Otherwise check each template by hand in certtmpl.msc: Supply in the request on the Subject Name tab, an authentication EKU under Extensions, and Domain Users, Domain Computers, Authenticated Users or Everyone holding Enroll on the Security tab." } },
+        { "@type": "Question", "name": "How do I check if my environment is vulnerable to ESC1?", "acceptedAnswer": { "@type": "Answer", "text": "If you have Defender for Identity, open Microsoft Secure Score and look for the recommended action 'Prevent users to request a certificate valid for arbitrary users based on the certificate template (ESC1)'; the Exposed entities pane lists every affected template. Otherwise check each template by hand in certtmpl.msc: Supply in the request on the Subject Name tab, an authentication EKU under Extensions, and Domain Users, Domain Computers, Authenticated Users or Everyone holding Enroll on the Security tab." } },
         { "@type": "Question", "name": "Does the Certificate Connector for Microsoft Intune create ESC1-vulnerable templates?", "acceptedAnswer": { "@type": "Answer", "text": "The connector itself does not create templates, but the templates used with it are frequently misconfigured with overly broad enrollment rights. Scope the server authentication template to the NDES server's computer account. On the SCEP template, Read and Enroll belong to the NDES application pool account and the Certificate Connector service account, plus Read for the Intune admins who author SCEP profiles, and to nobody else." } }
       ]
     }

@@ -129,9 +129,9 @@
                         <li><strong>Internet access</strong> — SaaS and the open web. Requires Entra ID P1/P2 <em>plus</em> Microsoft Entra Internet Access or the Entra Suite.</li>
                     </ul>
 
-                    <p>Traffic that matches none of the three is not forwarded at all. And note what the Internet access profile does <em>not</em> cover: it explicitly excludes the destinations handled by the Microsoft traffic profile. Microsoft's own guidance is to enable the Microsoft traffic profile together with the Internet access profile for complete coverage — turn on Internet Access alone and your Microsoft 365 traffic stays unmanaged.</p>
+                    <p>Traffic that matches none of the three is not forwarded at all. Microsoft Entra authentication traffic is the exception: a hidden system profile acquires it automatically whenever any profile is on. And note what the Internet access profile does <em>not</em> cover: it explicitly excludes the destinations handled by the Microsoft traffic profile. Microsoft's own guidance is to enable the Microsoft traffic profile together with the Internet access profile for complete coverage — turn on Internet Access alone and your Microsoft 365 traffic stays unmanaged.</p>
 
-                    <p>The other thing worth knowing before you buy: Private Access and Internet Access are available standalone. The full Suite is not the only route in.</p>
+                    <p>The other thing worth knowing before you buy: Private Access and Internet Access are available standalone, and the Entra Suite is also included in Microsoft 365 E7. Buying the full Suite separately is not the only route in.</p>
 
                     <p>Instead of dropping a remote user onto the whole network the way a broad VPN does, Global Secure Access grants access to one specific application at a time and runs every connection through Conditional Access. This is the difference between <a href="2026-05-26-your-it-security-is-an-airport.html">Zero Trust vs perimeter security</a>: trust is evaluated per request, not assumed once you are "inside."</p>
 
@@ -148,7 +148,7 @@
                 <section>
                     <h2>The Microsoft Zero Trust Workshop</h2>
                     <img src="../assets/images/zero-trust-entra/deployment-workflow.webp" alt="Step-by-step deployment workflow for implementing Microsoft Entra Suite Zero Trust policies across an organization" class="section-image" loading="lazy" srcset="../assets/images/zero-trust-entra/responsive/deployment-workflow-400w.webp 400w, ../assets/images/zero-trust-entra/responsive/deployment-workflow-800w.webp 800w, ../assets/images/zero-trust-entra/deployment-workflow.webp 1344w" sizes="(max-width: 800px) 100vw, 800px">
-                    <p>First, the name: it is the <strong>Microsoft Zero Trust Workshop</strong>, not an Entra Suite workshop. It is not Entra-specific at all — it covers seven pillars: Identity, Devices, Data, Networking, Infrastructure, SecOps and AI.</p>
+                    <p>First, the name: it is the <strong>Microsoft Zero Trust Workshop</strong>, not an Entra Suite workshop. It is not Entra-specific at all — it covers eight pillars: Identity, Devices, Data, Networking, Infrastructure, SecOps, DevSecOps and AI.</p>
 
                     <p>Second, it is no longer a spreadsheet. If you remember it that way, that version is gone. It now has three components:</p>
 
@@ -221,7 +221,7 @@
       "author": { "@type": "Person", "name": "Philipp Schmidt", "url": "https://easym365.de" },
       "publisher": { "@type": "Organization", "name": "EndlessTech Blog" },
       "datePublished": "2025-12-18",
-      "dateModified": "2026-09-05",
+      "dateModified": "2026-12-02",
       "mainEntityOfPage": "https://endlesstech.blog/posts/2025-12-18-zero-trust-microsoft-entra-suite.html"
     }
     </script>

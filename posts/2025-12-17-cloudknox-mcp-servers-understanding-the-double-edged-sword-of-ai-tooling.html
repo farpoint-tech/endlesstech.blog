@@ -109,7 +109,7 @@
                     </table>
 
                     <h3>Compliance and Governance</h3>
-                    <p>MCP deployments intersect with SOC 2, ISO 27001, and GDPR requirements. Two Microsoft products give you the visibility that regulated industries need before production deployment, and it is worth knowing which does what. <strong>Microsoft Defender for Endpoint</strong> discovers supported local AI agents on onboarded Windows and macOS devices together with their local and remote <strong>MCP server configurations</strong>, and surfaces them in the Defender portal inventory, exposure map, and advanced hunting (this is in preview). <strong>Microsoft Agent 365</strong> is the control plane on top: admins allow or block individual MCP servers for the whole tenant from the Microsoft 365 admin center under <em>Agents and Tools</em>, and every tool call is traceable in Defender advanced hunting.</p>
+                    <p>MCP deployments intersect with SOC 2, ISO 27001, and GDPR requirements. Two Microsoft products give you the visibility that regulated industries need before production deployment, and it is worth knowing which does what. <strong>Microsoft Defender for Endpoint</strong> discovers supported local AI agents on onboarded Windows and macOS devices together with their local and remote <strong>MCP server configurations</strong>, and surfaces them in the Defender portal inventory, exposure map, and advanced hunting (generally available since October 2026 and requires at least Defender for Endpoint Plan 2). <strong>Microsoft Agent 365</strong> is the control plane on top: admins allow or block individual MCP servers for the whole tenant from the Microsoft 365 admin center under <em>Agents and Tools</em>, and every tool call is traceable in Defender advanced hunting.</p>
 
                     <h3>Bottom Line for Leadership</h3>
                     <p>MCP is not optional—it's becoming foundational infrastructure for AI-driven operations. The strategic question is not whether to adopt MCP, but how to adopt it securely. Organizations that establish governance frameworks now will gain competitive advantage; those that delay risk both security incidents and missed AI opportunities.</p>
@@ -224,7 +224,7 @@
                     <h3>M365 Governance Perspective — and the Licensing Trap</h3>
                     <p>E5 is no longer the whole licensing story for agent governance, and this is the part worth reading twice before you budget:</p>
                     <ul>
-                        <li><strong>Defender for Endpoint:</strong> discovers local AI agents and their MCP server configurations on onboarded endpoints (preview). This — not Defender for Cloud Apps — is where MCP server discovery lives.</li>
+                        <li><strong>Defender for Endpoint:</strong> discovers local AI agents and their MCP server configurations on onboarded endpoints (requires Defender for Endpoint Plan 2). Defender for Cloud Apps covers the other side: its cloud app catalog has an AI – MCP Server category for public remote MCP services.</li>
                         <li><strong>Entra ID Conditional Access:</strong> enforces MFA and device compliance for users accessing MCP servers. Extending Conditional Access and Identity Protection to <em>agent</em> identities is an Agent 365 capability, not a plain E5 one.</li>
                         <li><strong>Purview DLP:</strong> can flag sensitive data in data flows associated with your agents today — but only where the workload is explicitly integrated with Purview. Microsoft's own caveat: coverage of arbitrary tool-call parameters is not automatic, it depends on your deployment architecture and which Purview connectors your workload uses. Verify your integration path before you rely on DLP for agent workloads.</li>
                         <li><strong>Microsoft Agent 365:</strong> as of 1 July 2026, agent-level discovery, posture and threat detection for Copilot Studio and Foundry agents require an Agent 365 licence — they are no longer covered by Defender for Cloud Apps or Defender for Cloud. Agent 365 is included in Microsoft 365 E7 and available as an add-on to E5/A5/Business Premium (or Defender Suite plus Purview Suite). Defender CSPM still discovers Foundry accounts and projects; agent-level work needs the licence.</li>
@@ -296,7 +296,7 @@
                     <p><strong>Microsoft 365 Integration:</strong></p>
                     <ul>
                         <li>Use Defender for Endpoint local AI agent discovery to find the AI agents and MCP server configurations already running on your endpoints — that is where shadow MCP actually lives, on developer machines, not in your SaaS catalogue</li>
-                        <li>Block unapproved MCP servers in the Microsoft 365 admin center under <em>Agents and Tools</em> (Agent 365). A blocked server is blocked for every user and every agent, and each MCP server maps to a permission on the Agent 365 application, so an agent reaches a server only after admin consent</li>
+                        <li>Block unapproved MCP servers in the Microsoft 365 admin center under <em>Agents and Tools</em> (Agent 365). Blocking a server disables all the tools it exposes in the Agent 365 registry; Copilot Studio and Power Platform keep their own controls, so check those too. Each MCP server maps to a permission on the Agent 365 application, so an agent reaches a server only after admin consent</li>
                     </ul>
 
                     <h3>Layer 2: Implement Granular Access Controls</h3>
@@ -460,7 +460,7 @@
                     <p>MCP servers can be used safely in production when deployed with proper governance — a vetted server registry, Entra ID OAuth integration, network segmentation, and monitoring through Microsoft Defender. Without these controls, the same capabilities that make MCP useful also make it a high-value target for prompt injection, supply chain attacks, and unauthorized data access.</p>
 
                     <h3>How do I detect rogue MCP servers in my environment?</h3>
-                    <p>Use <strong>Microsoft Defender for Endpoint local AI agent discovery</strong> (preview): it finds supported local AI agents on onboarded Windows and macOS devices together with their local and remote MCP server configurations, and surfaces them in the Defender portal inventory, exposure map, and advanced hunting. Note that this is a different product from Defender for Cloud Apps, which discovers generative-AI SaaS apps through its cloud app catalog — useful, but not the same thing as finding MCP servers. On top of discovery, <strong>Microsoft Agent 365</strong> lets you block specific MCP servers for the whole tenant from the Microsoft 365 admin center, which is the most effective prevention: an agent reaches a server only after an admin has consented to the matching permission.</p>
+                    <p>Use <strong>Microsoft Defender for Endpoint local AI agent discovery</strong> (generally available since October 2026, requires Defender for Endpoint Plan 2): it finds supported local AI agents on onboarded Windows and macOS devices together with their local and remote MCP server configurations, and surfaces them in the Defender portal inventory, exposure map, and advanced hunting. Note that this is a different product from Defender for Cloud Apps, which discovers generative-AI SaaS apps and public remote MCP services (category AI – MCP Server) through its cloud app catalog, but does not see MCP servers configured locally on endpoints. On top of discovery, <strong>Microsoft Agent 365</strong> lets you block specific MCP servers for the whole tenant from the Microsoft 365 admin center, which is the most effective prevention: an agent reaches a server only after an admin has consented to the matching permission.</p>
 
                     <h3>Does MCP replace existing API integrations?</h3>
                     <p>MCP complements rather than replaces traditional REST or GraphQL APIs. It standardizes how AI applications discover and invoke tools, but the underlying data access still flows through your existing APIs and databases. The difference is that MCP adds a layer of AI-specific capabilities — tool discovery, prompt templates, and resource management — on top of those integrations.</p>
@@ -549,7 +549,7 @@
       "@type": "Article",
       "headline": "MCP Servers Security Risks: The Double-Edged Sword",
       "datePublished": "2025-12-17",
-      "dateModified": "2026-09-05",
+      "dateModified": "2026-12-02",
       "author": {
         "@type": "Person",
         "name": "Philipp Schmidt",
@@ -589,7 +589,7 @@
           "name": "How do I detect rogue MCP servers in my environment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use Microsoft Defender for Endpoint local AI agent discovery (preview): it finds supported local AI agents on onboarded Windows and macOS devices together with their local and remote MCP server configurations, and surfaces them in the Defender portal inventory, exposure map and advanced hunting. That is a different product from Defender for Cloud Apps, which discovers generative-AI SaaS apps. Microsoft Agent 365 then lets admins block specific MCP servers tenant-wide from the Microsoft 365 admin center."
+            "text": "Use Microsoft Defender for Endpoint local AI agent discovery (generally available since October 2026, requires Defender for Endpoint Plan 2): it finds supported local AI agents on onboarded Windows and macOS devices together with their local and remote MCP server configurations, and surfaces them in the Defender portal inventory, exposure map and advanced hunting. That is a different product from Defender for Cloud Apps, which discovers generative-AI SaaS apps and public remote MCP services through its cloud app catalog but does not see MCP servers configured locally on endpoints. Microsoft Agent 365 then lets admins block specific MCP servers tenant-wide from the Microsoft 365 admin center."
           }
         },
         {
