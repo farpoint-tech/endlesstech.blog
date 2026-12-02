@@ -133,7 +133,7 @@
 
                     <p><strong>The diagnostics page during OOBE.</strong> On Windows 11, in user-driven mode, signed in with a work or school account, <kbd>CTRL</kbd> + <kbd>SHIFT</kbd> + <kbd>D</kbd> opens the Windows Autopilot diagnostics page with deployment info and an export button. It has to be switched on beforehand in the ESP profile: <em>Show app and profile configuration progress</em> set to Yes, and <em>Turn on log collection and diagnostics page for end users</em> set to Yes.</p>
 
-                    <p>That dependency limits where this helps. Autopilot device preparation does not use the Enrollment Status Page at all, so there is no ESP profile to enable it in. Microsoft turns that into a diagnostic in its own right: if an ESP appears during what you believe is a device preparation deployment, the device is not running one. It is registered as a classic Autopilot device or has a classic profile assigned, and Autopilot profiles take precedence over device preparation policies.</p>
+                    <p>That dependency limits where this helps. Autopilot device preparation does not use the Enrollment Status Page at all, so there is no ESP profile to enable it in. Microsoft turns that into a diagnostic in its own right: if an ESP appears during what you believe is a device preparation deployment, the device is not running one. It is registered as a classic Autopilot device or has a classic profile assigned. For a registered device, the association state decides: without device association the Autopilot profile takes precedence, with it the device preparation deployment runs.</p>
 
                     <p><strong>The MDM diagnostics cab.</strong> <kbd>Shift</kbd> + <kbd>F10</kbd> during OOBE gives you a command prompt:</p>
 
@@ -196,7 +196,7 @@ Get-AutopilotDiagnostics -CABFile C:\temp\autopilot-logs.cab</code></pre>
 
                     <p>One more property of classic profiles belongs next to this, because it decides what fixing the profile actually achieves. Changes to a deployment profile apply to devices assigned to it, but the updated profile does not reach a device that is already enrolled in Intune until that device is reset and enrolled again. Correcting the profile repairs your next rollout. It does nothing for the machines already on desks, which is why the third lever exists.</p>
 
-                    <p>Carrying the mental model from one to the other is an easy and expensive mistake. It is also worth remembering that a device already registered in classic Autopilot ignores device preparation policies entirely, which I covered in the <a href="2026-09-22-windows-autopilot-v1-vs-v2-technical-guide.html">Autopilot V1 vs V2 guide</a>.</p>
+                    <p>Carrying the mental model from one to the other is an easy and expensive mistake. It is also worth remembering that a device already registered in classic Autopilot runs the classic profile instead of device preparation unless it has been associated with the tenant, which I covered in the <a href="2026-09-22-windows-autopilot-v1-vs-v2-technical-guide.html">Autopilot V1 vs V2 guide</a>.</p>
 
                     <h2 id="modes">Mode by mode</h2>
 
