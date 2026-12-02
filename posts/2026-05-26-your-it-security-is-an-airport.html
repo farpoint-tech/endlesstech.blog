@@ -271,7 +271,7 @@
                         <li><strong>Legacy authentication protocols</strong> that should have been blocked years ago (IMAP, POP3, SMTP AUTH &mdash; the IT equivalent of letting people board with a handwritten ticket from 1987)</li>
                     </ul>
 
-                    <p>Two footnotes on that list. In Exchange Online the legacy-auth fight is largely over, because Microsoft finished it for you: Basic authentication was permanently disabled for Exchange ActiveSync, POP, IMAP, Remote PowerShell, EWS, OAB, Autodiscover and Outlook for Windows and Mac starting October 1, 2022, and SMTP AUTH was switched off in every tenant that was not using it. What is still on you in 2026 is a Conditional Access policy blocking legacy authentication clients tenant-wide, checking the sign-in logs for what is still trying, and finishing the migration of any remaining SMTP AUTH devices and line-of-business apps to OAuth 2.0 or Microsoft Graph.</p>
+                    <p>Two footnotes on that list. In Exchange Online the legacy-auth fight is largely over, because Microsoft finished it for you: Basic authentication was permanently disabled for Exchange ActiveSync, POP, IMAP, Remote PowerShell, EWS, OAB, Autodiscover and Outlook for Windows and Mac starting October 1, 2022, and SMTP AUTH was switched off in every tenant that was not using it. What is still on you in 2026 is a Conditional Access policy blocking legacy authentication clients tenant-wide, checking the sign-in logs for what is still trying, and moving any remaining SMTP AUTH devices and line-of-business apps to OAuth 2.0 or Microsoft Graph. Do that soon: Microsoft has announced the retirement of Basic authentication for SMTP AUTH client submission in Exchange Online, so check the current timeline in the Exchange Online documentation.</p>
 
                     <p>And Attack simulation training is part of Defender for Office 365 Plan 2. Business Premium includes Plan 1, so that one is a license step up, not a checkbox.</p>
 
@@ -369,7 +369,7 @@
       "author": { "@type": "Person", "name": "Philipp Schmidt", "url": "https://easym365.de" },
       "publisher": { "@type": "Organization", "name": "EndlessTech Blog" },
       "datePublished": "2026-05-26",
-      "dateModified": "2026-09-05",
+      "dateModified": "2026-12-02",
       "mainEntityOfPage": "https://endlesstech.blog/posts/2026-05-26-your-it-security-is-an-airport.html"
     }
     </script>

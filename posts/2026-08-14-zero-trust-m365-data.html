@@ -110,7 +110,7 @@
 
 <h2 id="the-controls">The Controls That Matter</h2>
 <p><strong>Sensitivity labels (Purview Information Protection).</strong> A simple taxonomy &mdash; Public, Internal, Confidential, Highly Confidential &mdash; that applies encryption, watermarks, and access restrictions and persists across Office apps, SharePoint, Teams, and email. Start with manual labelling to build awareness, then automate.</p>
-<p><strong>Data Loss Prevention (DLP).</strong> Policy-based controls that detect and block sensitive content &mdash; card numbers, health records, custom patterns &mdash; leaving via email, Teams, SharePoint, or the endpoint. Run the policy in simulation mode first &mdash; that is the actual policy state, and &ldquo;Audit only&rdquo; is an action, not a state. A simulation runs for up to 15 days, so about two weeks of data is exactly what you get. Review the simulation dashboard, switch on policy tips for a pilot group, then turn it on.</p>
+<p><strong>Data Loss Prevention (DLP).</strong> Policy-based controls that detect and block sensitive content &mdash; card numbers, health records, custom patterns &mdash; leaving via email, Teams, SharePoint, or the endpoint. Run the policy in simulation mode first &mdash; that is the actual policy state, and &ldquo;Audit only&rdquo; is an action, not a state. A policy can stay in simulation longer than 15 days, and the dashboard shows results for the most recent 30 days. The 15 days only matter if you tick the option to turn the policy on automatically when nobody has edited it in that time. Review the simulation dashboard, switch on policy tips for a pilot group, then turn it on.</p>
 <p><strong>Auto-labeling and trainable classifiers.</strong> Once the taxonomy holds, let service-side and client-side auto-labeling apply labels at scale, so protection does not depend on every user remembering to click.</p>
 <p><strong>Data Security Posture Management (DSPM).</strong> If Copilot is in the tenant, Purview DSPM shows where sensitive data meets AI workloads and surfaces the gaps before they become leaks. This is where the data pillar and Copilot readiness meet &mdash; and why you <a href="2026-04-17-sharepoint-permission-auditing-copilot.html">audit SharePoint permissions before enabling Copilot</a>. Oversharing plus AI equals data leakage at scale. The earlier product, DSPM for AI, is now marked &ldquo;classic&rdquo; and has been replaced by this broader version, which covers AI apps and agents alongside the rest of your data estate.</p>
 
@@ -196,7 +196,7 @@
     "name": "EndlessTech Blog"
   },
   "datePublished": "2026-08-14",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-02",
   "isPartOf": {
     "@type": "CreativeWorkSeries",
     "name": "Zero Trust for Microsoft 365"

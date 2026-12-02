@@ -80,7 +80,8 @@
                 <h2>What file-level archive actually does</h2>
                 <p>File-level archiving is enabled by default for every SharePoint site the moment Microsoft 365 Archive is turned on in the tenant. No preview to join, no switch to hunt for. A user with edit permissions selects a file and picks <strong>Archive</strong>; any user with read permissions picks <strong>Reactivate</strong>. Folders work through <strong>Archive all files</strong> and <strong>Reactivate all files</strong>, recursive into subfolders, capped at 20,000 items per folder.</p>
                 <p>How fast content comes back depends on how long it has been cold. For seven days it sits in the <em>Recently archived</em> state and reactivates instantly; after that reactivation takes up to 24 hours, and whoever started it gets an email when it finishes. Admins keep three PowerShell levers over the whole thing.</p>
-<pre><code># Switch file-level archive off tenant-wide (default is $true)
+<pre><code># Remove the manual Archive action for all users (default is $true)
+# Admin-defined archive policies keep running regardless
 Set-SPOTenant -AllowFileArchive $false
 
 # Or leave it on and disable it for a single site
@@ -138,12 +139,12 @@ Get-SPOSite -Identity https://contoso.sharepoint.com/sites/finance | Select-Obje
                 <h2>Where the native tier stops</h2>
                 <ul>
                     <li>File-level archive is a SharePoint site feature. OneDrive is not covered.</li>
-                    <li>Client support is uneven, and that is what generates tickets. Word and PowerPoint on the web, the mobile apps, macOS with the OneDrive sync client and Office desktop versions not updated since 1 March 2026 can throw a misleading error instead of saying the file is archived.</li>
+                    <li>Client support is uneven, and that is what generates tickets. Word and PowerPoint on the web, the mobile apps, macOS with the OneDrive sync client, Windows 10 or rarely updated Windows devices with the sync client, and Office desktop versions not updated since 1 March 2026 can throw a misleading error instead of saying the file is archived. Clipchamp and Power BI fail to load archived files on import.</li>
                     <li>Teams with private or shared channels are only partially supported. The admin center refuses the site; PowerShell and Graph archive the main site and its standard channels and leave the channel sites active. Archiving a site does not archive its team either.</li>
-                    <li>There is no policy engine for files. SharePoint Advanced Management archives whole sites through inactive site policies, and needs a qualifying base subscription plus either one assigned Microsoft Copilot licence in the tenant or the Plan 1 add-on. Microsoft publishes no per-user price.</li>
+                    <li>Policy-driven file archiving exists only in preview. SharePoint Advanced Management archives whole sites through inactive site policies, and its inactive files policies (public preview, configured in PowerShell only) archive individual files by their last human access date. Both need a qualifying base subscription plus one assigned Microsoft Copilot licence in the tenant, the Plan 1 add-on, or Microsoft 365 E7. Microsoft publishes no per-user price.</li>
                     <li>Archive is not backup. Content deleted from an archived site still expires out of the recycle bin, and retention policies still delete on schedule.</li>
                 </ul>
-                <p>So: start native, and in most tenants stop there. Three things still justify buying on top &mdash; sites the native tier cannot archive, policy-driven file tiering you do not want to build on Graph, and backup. Granularity, self-service restore and intact compliance tooling are no longer on that list.</p>
+                <p>So: start native, and in most tenants stop there. Two things still justify buying on top: sites the native tier cannot archive, and backup. Policy-driven file tiering used to be a reason as well; SAM inactive files policies cover it now, although only in preview. Granularity, self-service restore and intact compliance tooling are no longer on that list.</p>
 
                 <section class="faq">
                 <h2 id="faq">Frequently Asked Questions</h2>
@@ -216,7 +217,7 @@ Get-SPOSite -Identity https://contoso.sharepoint.com/sites/finance | Select-Obje
       "author": { "@type": "Person", "name": "Philipp Schmidt", "url": "https://easym365.de" },
       "publisher": { "@type": "Organization", "name": "EndlessTech Blog" },
       "datePublished": "2026-02-25",
-      "dateModified": "2026-09-06",
+      "dateModified": "2026-12-02",
       "inLanguage": "en",
       "mainEntityOfPage": "https://endlesstech.blog/posts/2026-02-25-cloudknox-sharepoint-file-level-archiving.html"
     }

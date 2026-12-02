@@ -133,7 +133,7 @@
                     <ul>
                         <li><strong>Scope.</strong> This is the one that catches most people, and the rule is the opposite of what you would guess. If the policy's Teams location is scoped to <em>individual user accounts</em>, it covers 1:1 and group chats but not standard, private or shared channel messages. Channel messages are only covered when the policy is scoped to a security group, distribution group, non-mail-enabled security group or Microsoft 365 group. So if channel messages are going unprotected, do not remove the group scoping &mdash; add it.</li>
                         <li><strong>Licensing per user.</strong> DLP for Teams chat requires the right licence on the <em>individual</em> user, and the <strong>Microsoft Communications DLP</strong> service plan has to be enabled on that licence in the Microsoft 365 admin center. One unlicensed account in a channel is enough to make the behaviour look inconsistent.</li>
-                        <li><strong>Private and shared channels, and guests.</strong> Private channel messages are covered &mdash; the licensing note says so explicitly &mdash; provided the policy is scoped to a group rather than to individuals. Shared channels behave differently: because they run on Entra B2B direct connect, each participant's messages are evaluated against the DLP policies of their <em>own</em> home tenant, not yours. And for guests, deletion of a sensitive message only happens when your tenant initiated the chat or thread.</li>
+                        <li><strong>Private and shared channels, and guests.</strong> Private channel messages are covered &mdash; the licensing note says so explicitly &mdash; provided the policy is scoped to a group rather than to individuals. Shared channels behave differently: because they run on Entra B2B direct connect, each participant's messages are evaluated against the DLP policies of their <em>own</em> home tenant, not yours. The Teams shared-channels page describes shared channels inheriting the host organisation's policy instead, so test the behaviour in your own tenant before you rely on either reading. And for guests, deletion of a sensitive message only happens when your tenant initiated the chat or thread.</li>
                     </ul>
                     <p>Check the policy's actual scope and the licence on the specific accounts involved before opening a support case. That is where the answer usually is. New Teams customers also get a default DLP policy created automatically in the Purview portal &mdash; check whether it exists before assuming nothing is configured.</p>
 
@@ -236,7 +236,7 @@
     "name": "EndlessTech Blog"
   },
   "datePublished": "2026-10-22",
-  "dateModified": "2026-10-22",
+  "dateModified": "2026-12-02",
   "inLanguage": "en",
   "mainEntityOfPage": "https://endlesstech.blog/posts/2026-08-27-dlp-microsoft-365-small-it-teams.html"
 }

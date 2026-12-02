@@ -103,7 +103,7 @@
                         <li><strong>visionOS</strong> automated device enrollment.</li>
                         <li><strong>Enrollment Time Grouping</strong>, which puts the device into a security group during enrollment instead of afterwards.</li>
                     </ul>
-                    <p>Check the licence before you quote the first two at anyone: <strong>tvOS and visionOS management requires Microsoft Intune Plan 2</strong>, while Plan 1 covers iOS/iPadOS. They are useful as evidence of where Microsoft is shipping, and useless as a feature promise to a customer who does not hold Plan 2.</p>
+                    <p>Check the licence before you quote the first two at anyone: <strong>tvOS and visionOS management requires Microsoft Intune Plan 2</strong>, while Plan 1 covers iOS/iPadOS. Since July 2026 Microsoft 365 E3, E5 and E7 include Plan 2, so check the bundle before assuming a customer lacks it. They are useful as evidence of where Microsoft is shipping, and useless as a feature promise to a customer who does not hold Plan 2.</p>
                     <p>Whether the architecture underneath was replaced or merely extended is a fair question, and one you cannot answer from the outside. For planning purposes it does not matter. What matters is where new capability arrives, and that is settled.</p>
 
                     <h2 id="migration">Why the migration follows your hardware cycle</h2>
@@ -206,7 +206,7 @@
                         <li><strong>ETG group without the service principal as owner</strong> &rarr; devices never join, and everything targeted at that group misses. The same failure mode as Windows <a href="2026-09-22-windows-autopilot-v1-vs-v2-technical-guide.html">Autopilot device preparation</a>, for the same reason.</li>
                         <li><strong>ETG enabled with nobody watching the failure report</strong> &rarr; silent configuration drift on the devices that failed to join.</li>
                         <li><strong>Quoting a retirement date</strong> &rarr; there is not one. "No new features" is defensible; a deadline is not.</li>
-                        <li><strong>Promising tvOS or visionOS on Intune Plan 1</strong> &rarr; both need Plan 2. Check the licence before the demo, not after.</li>
+                        <li><strong>Promising tvOS or visionOS on Intune Plan 1</strong> &rarr; both need Plan 2, which Microsoft 365 E3, E5 and E7 include since July 2026. Check the licence before the demo, not after.</li>
                     </ul>
                     <p>One limit worth recording even though it is unlikely to bite a mid-sized tenant: 1,000 enrollment policies per enrollment token.</p>
 
@@ -317,7 +317,7 @@
     "name": "EndlessTech Blog"
   },
   "datePublished": "2026-09-22",
-  "dateModified": "2026-09-22",
+  "dateModified": "2026-12-02",
   "inLanguage": "en",
   "mainEntityOfPage": "https://endlesstech.blog/posts/2026-09-08-intune-apple-enrollment-policies-ade.html"
 }

@@ -5,21 +5,21 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https:; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
-    <meta name="description" content="A Microsoft 365 Copilot business case for 60 users built from Microsoft's own published numbers: every input named, every subtotal shown, and the two levers that move the result.">
+    <meta name="description" content="A Microsoft Copilot business case for 60 users built on Microsoft's $72 default rate and one stated time-saving assumption: every input named, every subtotal shown, and the two levers that move the result.">
     <meta name="author" content="Philipp Schmidt">
     <meta name="keywords" content="Microsoft 365 Copilot, Copilot ROI, Copilot business case, Copilot pricing, Copilot assisted hours, Copilot usage report, semantic index, Restricted Content Discovery, SharePoint Advanced Management, Copilot adoption, knowledge management, Copilot readiness">
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="article">
     <meta property="og:title" content="Copilot ROI: A 60-User Model You Can Recalculate">
-    <meta property="og:description" content="A Microsoft 365 Copilot business case for 60 users built from Microsoft's own published numbers: every input named, every subtotal shown, and the two levers that move the result.">
+    <meta property="og:description" content="A Microsoft Copilot business case for 60 users built on Microsoft's $72 default rate and one stated time-saving assumption: every input named, every subtotal shown, and the two levers that move the result.">
     <meta property="og:image" content="https://endlesstech.blog/assets/images/copilot-mandate-hero.jpg">
     <meta property="og:url" content="https://endlesstech.blog/posts/2026-04-08-copilot-roi-knowledge-management-guide.html">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Copilot ROI: A 60-User Model You Can Recalculate">
-    <meta name="twitter:description" content="A Microsoft 365 Copilot business case for 60 users built from Microsoft's own published numbers: every input named, every subtotal shown, and the two levers that move the result.">
+    <meta name="twitter:description" content="A Microsoft Copilot business case for 60 users built on Microsoft's $72 default rate and one stated time-saving assumption: every input named, every subtotal shown, and the two levers that move the result.">
     <meta name="twitter:image" content="https://endlesstech.blog/assets/images/copilot-mandate-hero.jpg">
 
     <title>Copilot ROI: A 60-User Model You Can Recalculate</title>
@@ -77,19 +77,19 @@
 
                     <p>Every Copilot business case I have been handed had the same defect: a savings number with no arithmetic behind it. Somebody assumed two hours a week per user, multiplied by a headcount, and the slide was done. Nobody could say where the two hours came from, how many of those users would still be opening Copilot in month four, or what happens to the number when half the company's SharePoint estate is excluded from search.</p>
 
-                    <p>So here is the model instead of the slide. Sixty users, one year, every input named and every subtotal shown, using the two productivity constants Microsoft itself publishes. Substitute your own numbers where mine are guesses. That is the point.</p>
+                    <p>So here is the model instead of the slide. Sixty users, one year, every input named and every subtotal shown, using Microsoft's published $72 hourly rate plus one time-saving assumption of my own, which I explain below. Substitute your own numbers where mine are guesses. That is the point.</p>
 
                     <p><strong>Correction:</strong> this replaces an earlier version of this article. That version carried a $195,000 figure that did not follow from its own tables, and a 1.4:1 / 5.4:1 headline that was not derived from anything. Both are gone. What follows is recalculated from scratch.</p>
 
                     <div class="post-tldr">
                         <h2>In short</h2>
-                        <p>Microsoft publishes two numbers you can build on: an hourly rate of <strong>$72</strong> (its default for Copilot assisted value, from US Bureau of Labor Statistics compensation data) and a time saving of <strong>six minutes</strong> per assisted task. At 220 working days, one Copilot action per user per working day is worth 22 hours, or $1,584, per year. A $30 licence costs $360 a year, so the licence alone pays for itself at roughly <strong>one useful action every four and a half working days</strong>. Everything above that is a question of how many licensed users actually use it and how much of your content Copilot is allowed to find. In my model, year one lands between <strong>0.77:1 and 6.88:1</strong> depending on those two levers.</p>
+                        <p>The model rests on two numbers. Microsoft publishes an hourly rate of <strong>$72</strong> (its default for Copilot assisted value, from US Bureau of Labor Statistics compensation data). The time saving of <strong>six minutes</strong> per assisted action is my planning assumption, borrowed from Microsoft's default for Copilot Studio agents; Microsoft does not publish it as a constant for all Copilot actions. At 220 working days, one Copilot action per user per working day is worth 22 hours, or $1,584, per year. A $30 licence costs $360 a year, so the licence alone pays for itself at roughly <strong>one useful action every four and a half working days</strong>. Everything above that is a question of how many licensed users actually use it and how much of your content Copilot is allowed to find. In my model, year one lands between <strong>0.77:1 and 6.88:1</strong> depending on those two levers.</p>
                     </div>
 
                     <nav class="post-toc" aria-label="Table of contents">
                         <h2>On this page</h2>
                         <ol>
-                            <li><a href="#constants">The two numbers Microsoft publishes</a></li>
+                            <li><a href="#constants">The two numbers the model starts from</a></li>
                             <li><a href="#licence">What the licence actually costs</a></li>
                             <li><a href="#costs">The cost side, line by line</a></li>
                             <li><a href="#benefit">The benefit side, line by line</a></li>
@@ -103,13 +103,13 @@
                         </ol>
                     </nav>
 
-                    <h2 id="constants">The two numbers Microsoft publishes</h2>
+                    <h2 id="constants">The two numbers the model starts from</h2>
 
-                    <p>You do not have to invent productivity assumptions. Microsoft ships two of them inside its own reporting, and it documents where they come from.</p>
+                    <p>You do not have to invent productivity assumptions from nothing. Microsoft ships both of these numbers inside its own reporting and documents where they come from, although only the first one is meant for Copilot in general.</p>
 
                     <p><strong>$72 per hour.</strong> The Copilot Dashboard in Viva Insights converts <em>Copilot assisted hours</em> into <em>Copilot assisted value</em> by multiplying by an average hourly rate. Microsoft's default is $72, based on US Bureau of Labor Statistics data on employer costs for employee compensation. It is a fully loaded employer cost, not a salary, and it is editable in the dashboard's value calculator.</p>
 
-                    <p><strong>Six minutes per assisted task.</strong> The Copilot Studio agents report uses a default time savings multiplier of six minutes per knowledge reference, drawn from research by Microsoft's Office of the Chief Economist on information-retrieval and writing tasks. Same six minutes for both categories.</p>
+                    <p><strong>Six minutes per assisted task.</strong> The Copilot Studio agents report uses a default time savings multiplier of six minutes per knowledge reference, drawn from research by Microsoft's Office of the Chief Economist on information-retrieval and writing tasks. Same six minutes for both categories. That default belongs to agents. The Copilot Dashboard calculates assisted hours for Microsoft Copilot with its own, category-specific assistance factors, so applying six minutes to every Copilot action is my planning assumption, and you should label it that way in front of a CFO.</p>
 
                     <p>Microsoft is careful about what these are. Learn calls the assisted-hours metric "a general estimate" and "broad approximations based on the best available research rather than precise calculations," and says the methodology will change as new research lands. Treat them the same way: as a defensible starting point that someone else has already had to justify, not as measurement.</p>
 
@@ -124,14 +124,14 @@
                     <p>Microsoft Learn does not publish prices, so this comes from the public pricing pages, checked on <strong>6 September 2026</strong>, in USD, commercial, United States. Prices differ by region and by agreement, so check yours before you present anything.</p>
 
                     <ul>
-                        <li><strong>Microsoft 365 Copilot</strong> (the enterprise add-on): $30.00 user/month, paid yearly, annual commitment.</li>
-                        <li><strong>Microsoft 365 Copilot Business</strong> (the add-on for the Business plans): listed at $21.00 user/month paid yearly, shown at a promotional $18.00 on the day I checked.</li>
-                        <li><strong>Microsoft 365 Copilot Chat</strong>: included at no additional cost for every Entra account with an eligible Microsoft 365 or Office 365 subscription.</li>
+                        <li><strong>Microsoft Copilot</strong> (formerly Microsoft 365 Copilot, the enterprise add-on): $30.00 user/month, paid yearly, annual commitment.</li>
+                        <li><strong>Microsoft Copilot Business</strong> (the add-on for the Business plans, capped at 300 licensed users per tenant): listed at $21.00 user/month paid yearly, shown at a promotional $18.00 on the day I checked.</li>
+                        <li><strong>Microsoft Copilot Chat</strong> (formerly Microsoft 365 Copilot Chat): included at no additional cost for every Entra account with an eligible Microsoft 365 or Office 365 subscription.</li>
                     </ul>
 
                     <p>I model the $30 figure because the tenant in this example runs on Microsoft 365 E3. A Business Premium tenant pays less, which improves every ratio below.</p>
 
-                    <p>Two licensing facts that break more pilots than the price does. First, the eligible base plans are far broader than E3 and E5: Business Basic, Standard and Premium, E3/E5/E7, F1/F3, A3/A5, Office 365 E1/E3/E5/F3 and the Teams plans all qualify. Business Premium is the realistic entry point for an SME. Second, and this is a hard blocker: <strong>the user's primary mailbox must be in Exchange Online</strong>. On-premises and hybrid mailboxes do not support mailbox grounding, so a licensed user with an on-premises mailbox gets Copilot for cloud content and nothing from their mail and calendar. Find those users before you count them in the business case.</p>
+                    <p>Two licensing facts that break more pilots than the price does. First, the eligible base plans are far broader than E3 and E5: Business Basic, Standard and Premium, E3/E5/E7, F1/F3, A3/A5, Office 365 E1/E3/E5/F3 and the Teams plans all qualify, as do Microsoft 365 Apps for business and enterprise and the standalone Exchange Online, SharePoint, OneDrive, Planner and Project, and Visio plans. Business Premium is the realistic entry point for an SME. Second, and this is a hard blocker: <strong>the user's primary mailbox must be in Exchange Online</strong>. On-premises and hybrid mailboxes do not support mailbox grounding, so a licensed user with an on-premises mailbox gets Copilot for cloud content and nothing from their mail and calendar. Find those users before you count them in the business case.</p>
 
                     <h2 id="costs">The cost side, line by line</h2>
 
@@ -187,7 +187,7 @@
 
                     <blockquote>Assisted hours = active users &times; actions per working day &times; 220 days &times; 6 minutes &divide; 60<br>Value = assisted hours &times; $72</blockquote>
 
-                    <p>Two of those inputs are Microsoft's published defaults and one is a calendar assumption. The remaining two are the only things you genuinely have to estimate, and both can later be read out of the Copilot usage report instead of argued about: <strong>how many licensed users are actually active</strong>, and <strong>how many assisted actions each takes per working day</strong>. If a Copilot business case cannot be reduced to those two unknowns, the number in it is decoration.</p>
+                    <p>One of those inputs is Microsoft's published default ($72), one is my six-minute planning assumption, and one is a calendar assumption. The remaining two are the only things you genuinely have to estimate, and both can later be read out of the Copilot usage report instead of argued about: <strong>how many licensed users are actually active</strong>, and <strong>how many assisted actions each takes per working day</strong>. If a Copilot business case cannot be reduced to those two unknowns, the number in it is decoration.</p>
 
                     <h2 id="scenarios">Three scenarios and a break-even</h2>
 
@@ -248,7 +248,7 @@
 
                     <p><strong>Assisted hours are not cash.</strong> An hour that Copilot gives back becomes value only if it is spent on something the business would otherwise have paid for. Microsoft's own framing is that employees "re-invest" the time. In a sales team with a pipeline gap, that reinvestment is real. In a back-office function with no queue, it is slack. If you think only half the freed time converts, halve every benefit figure: the middle scenario drops from 2.87:1 to <strong>1.43:1</strong> and break-even moves from 2.5 to 6.4 months. Still positive, much less exciting, and much easier to defend.</p>
 
-                    <p><strong>Six minutes is an average of research results, not a measurement of your tenant.</strong> Microsoft says so plainly and reserves the right to change it. If your users mostly draft short emails, it is generous. If they spend their day hunting through document libraries, it is probably conservative.</p>
+                    <p><strong>Six minutes is an average of research results, not a measurement of your tenant.</strong> Microsoft attaches it to Copilot Studio agent knowledge references, and this model stretches it to every Copilot action. Microsoft also reserves the right to change it. If your users mostly draft short emails, it is generous. If they spend their day hunting through document libraries, it is probably conservative.</p>
 
                     <p><strong>The two unknowns are estimates until you have real usage data.</strong> Which is the argument for running Copilot Chat first, seeing what demand looks like in the free tier, and buying licences against evidence rather than a forecast.</p>
 
@@ -316,12 +316,12 @@ Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true</code></
 
                     <section class="faq">
                     <h2 id="faq">Frequently Asked Questions</h2>
-                    <h3>How much does Microsoft 365 Copilot cost per user?</h3>
-                    <p>On the public pricing pages checked on 6 September 2026, in USD for the United States: Microsoft 365 Copilot, the enterprise add-on, is $30.00 per user per month paid yearly on an annual commitment. Microsoft 365 Copilot Business, the add-on for the Business plans, is listed at $21.00 per user per month paid yearly and was showing a promotional $18.00 that day. Microsoft 365 Copilot Chat is included at no extra cost with an eligible Microsoft 365 or Office 365 subscription. Microsoft Learn does not publish prices, so always confirm against your own agreement and region.</p>
-                    <h3>What ROI should I expect from Microsoft 365 Copilot?</h3>
-                    <p>There is no single figure, and any vendor quoting one has skipped the arithmetic. Using Microsoft's own published defaults of $72 per hour and six minutes saved per assisted task, one Copilot action per user per working day is worth about $1,584 a year against a $360 annual licence. In a 60-user model with $49,696 of first-year cost, year one lands anywhere from 0.77:1, a loss, when 40 per cent of users are active at one action a day, to 6.88:1 when 90 per cent are active at four. The spread is driven by adoption and by how much content Copilot is allowed to find, not by the licence price.</p>
+                    <h3>How much does Microsoft Copilot cost per user?</h3>
+                    <p>On the public pricing pages checked on 6 September 2026, in USD for the United States: Microsoft Copilot (formerly Microsoft 365 Copilot), the enterprise add-on, is $30.00 per user per month paid yearly on an annual commitment. Microsoft Copilot Business, the add-on for the Business plans and for tenants with up to 300 licensed users, is listed at $21.00 per user per month paid yearly and was showing a promotional $18.00 that day. Microsoft Copilot Chat is included at no extra cost with an eligible Microsoft 365 or Office 365 subscription. Microsoft Learn does not publish prices, so always confirm against your own agreement and region.</p>
+                    <h3>What ROI should I expect from Microsoft Copilot?</h3>
+                    <p>There is no single figure, and any vendor quoting one has skipped the arithmetic. Using Microsoft's default rate of $72 per hour and my planning assumption of six minutes saved per assisted action (borrowed from Microsoft's Copilot Studio agent default, not a published Microsoft constant for Copilot), one Copilot action per user per working day is worth about $1,584 a year against a $360 annual licence. In a 60-user model with $49,696 of first-year cost, year one lands anywhere from 0.77:1, a loss, when 40 per cent of users are active at one action a day, to 6.88:1 when 90 per cent are active at four. The spread is driven by adoption and by how much content Copilot is allowed to find, not by the licence price.</p>
                     <h3>Do I need Microsoft 365 E5 to use Copilot?</h3>
-                    <p>No. The eligible base plans include Microsoft 365 Business Basic, Standard and Premium, E3, E5 and E7, F1 and F3, A3 and A5, Office 365 E1, E3, E5 and F3, and the Teams plans. Business Premium is the realistic entry point for a smaller organisation. The hard requirement is not the plan tier but the mailbox: the user's primary mailbox must be in Exchange Online, because on-premises and hybrid mailboxes do not support mailbox grounding. E5 or the Purview Suite becomes relevant only if you want Purview DLP to stop Copilot processing labelled files and emails; DLP on prompts is available to all Copilot users.</p>
+                    <p>No. The eligible base plans include Microsoft 365 Business Basic, Standard and Premium, E3, E5 and E7, F1 and F3, A3 and A5, Office 365 E1, E3, E5 and F3, the Teams plans, Microsoft 365 Apps for business and enterprise, and standalone Exchange Online, SharePoint, OneDrive, Planner and Project, and Visio plans. Business Premium is the realistic entry point for a smaller organisation. The hard requirement is not the plan tier but the mailbox: the user's primary mailbox must be in Exchange Online, because on-premises and hybrid mailboxes do not support mailbox grounding. E5 or the Purview Suite becomes relevant only if you want Purview DLP to stop Copilot processing labelled files and emails; DLP on prompts is available to all Copilot users.</p>
                     <h3>How do I measure whether Copilot is paying for itself?</h3>
                     <p>Start with the Copilot usage report in the Microsoft 365 admin center for active users and inactivity over the past 28 days, with roughly 48 hours of latency. Add the Copilot Dashboard in Viva Insights for assisted hours and assisted value, and change the default $72 rate to your own. Two caveats: assisted hours are incomplete unless optional diagnostic data is enabled, and the Copilot business impact report, which correlates usage against your own outcome metrics, needs at least 65 Copilot and 65 non-Copilot users to run.</p>
                     </section>
@@ -393,7 +393,7 @@ Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true</code></
   "@type": "Article",
   "headline": "Copilot ROI: A 60-User Model You Can Recalculate",
   "datePublished": "2026-04-08",
-  "dateModified": "2026-09-06",
+  "dateModified": "2026-12-02",
   "author": {
     "@type": "Person",
     "name": "Philipp Schmidt",
@@ -406,7 +406,7 @@ Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true</code></
   },
   "image": "https://endlesstech.blog/assets/images/copilot-mandate-hero.jpg",
   "url": "https://endlesstech.blog/posts/2026-04-08-copilot-roi-knowledge-management-guide.html",
-  "description": "A Microsoft 365 Copilot business case for 60 users built from Microsoft's own published numbers: every input named, every subtotal shown, and the two levers that move the result.",
+  "description": "A Microsoft Copilot business case for 60 users built on Microsoft's $72 default rate and one stated time-saving assumption: every input named, every subtotal shown, and the two levers that move the result.",
   "inLanguage": "en",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -421,18 +421,18 @@ Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true</code></
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How much does Microsoft 365 Copilot cost per user?",
+      "name": "How much does Microsoft Copilot cost per user?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "On the public pricing pages checked on 6 September 2026, in USD for the United States: Microsoft 365 Copilot, the enterprise add-on, is $30.00 per user per month paid yearly on an annual commitment. Microsoft 365 Copilot Business, the add-on for the Business plans, is listed at $21.00 per user per month paid yearly and was showing a promotional $18.00 that day. Microsoft 365 Copilot Chat is included at no extra cost with an eligible Microsoft 365 or Office 365 subscription. Microsoft Learn does not publish prices, so always confirm against your own agreement and region."
+        "text": "On the public pricing pages checked on 6 September 2026, in USD for the United States: Microsoft Copilot (formerly Microsoft 365 Copilot), the enterprise add-on, is $30.00 per user per month paid yearly on an annual commitment. Microsoft Copilot Business, the add-on for the Business plans and for tenants with up to 300 licensed users, is listed at $21.00 per user per month paid yearly and was showing a promotional $18.00 that day. Microsoft Copilot Chat is included at no extra cost with an eligible Microsoft 365 or Office 365 subscription. Microsoft Learn does not publish prices, so always confirm against your own agreement and region."
       }
     },
     {
       "@type": "Question",
-      "name": "What ROI should I expect from Microsoft 365 Copilot?",
+      "name": "What ROI should I expect from Microsoft Copilot?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There is no single figure, and any vendor quoting one has skipped the arithmetic. Using Microsoft's own published defaults of $72 per hour and six minutes saved per assisted task, one Copilot action per user per working day is worth about $1,584 a year against a $360 annual licence. In a 60-user model with $49,696 of first-year cost, year one lands anywhere from 0.77:1, a loss, when 40 per cent of users are active at one action a day, to 6.88:1 when 90 per cent are active at four. The spread is driven by adoption and by how much content Copilot is allowed to find, not by the licence price."
+        "text": "There is no single figure, and any vendor quoting one has skipped the arithmetic. Using Microsoft's default rate of $72 per hour and my planning assumption of six minutes saved per assisted action (borrowed from Microsoft's Copilot Studio agent default, not a published Microsoft constant for Copilot), one Copilot action per user per working day is worth about $1,584 a year against a $360 annual licence. In a 60-user model with $49,696 of first-year cost, year one lands anywhere from 0.77:1, a loss, when 40 per cent of users are active at one action a day, to 6.88:1 when 90 per cent are active at four. The spread is driven by adoption and by how much content Copilot is allowed to find, not by the licence price."
       }
     },
     {
@@ -440,7 +440,7 @@ Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true</code></
       "name": "Do I need Microsoft 365 E5 to use Copilot?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The eligible base plans include Microsoft 365 Business Basic, Standard and Premium, E3, E5 and E7, F1 and F3, A3 and A5, Office 365 E1, E3, E5 and F3, and the Teams plans. Business Premium is the realistic entry point for a smaller organisation. The hard requirement is not the plan tier but the mailbox: the user's primary mailbox must be in Exchange Online, because on-premises and hybrid mailboxes do not support mailbox grounding. E5 or the Purview Suite becomes relevant only if you want Purview DLP to stop Copilot processing labelled files and emails; DLP on prompts is available to all Copilot users."
+        "text": "No. The eligible base plans include Microsoft 365 Business Basic, Standard and Premium, E3, E5 and E7, F1 and F3, A3 and A5, Office 365 E1, E3, E5 and F3, the Teams plans, Microsoft 365 Apps for business and enterprise, and standalone Exchange Online, SharePoint, OneDrive, Planner and Project, and Visio plans. Business Premium is the realistic entry point for a smaller organisation. The hard requirement is not the plan tier but the mailbox: the user's primary mailbox must be in Exchange Online, because on-premises and hybrid mailboxes do not support mailbox grounding. E5 or the Purview Suite becomes relevant only if you want Purview DLP to stop Copilot processing labelled files and emails; DLP on prompts is available to all Copilot users."
       }
     },
     {

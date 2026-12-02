@@ -107,7 +107,7 @@
                     <h2 id="why-phishing-still-gets-through">Why phishing still gets through</h2>
                     <p>Three patterns account for most of what I see reaching inboxes in properly licensed tenants.</p>
                     <p><strong>Tenant-to-tenant phishing.</strong> The mail comes from a real, compromised Microsoft 365 tenant. It has valid SPF, valid DKIM, a clean sending reputation, and it originates inside the same cloud your tenant lives in. Reputation-based filtering has almost nothing to work with. This is where impersonation protection and Safe Links carry the load.</p>
-                    <p><strong>High-confidence phishing overrides your allow-lists.</strong> This one surprises people: mail Defender classifies as high-confidence phishing is quarantined regardless of your allow entries. That is deliberate and correct — but it means a legitimate sender caught by it will not be rescued by a tenant allow-list, and you need to fix the actual reason (usually the sender's own DMARC) instead.</p>
+                    <p><strong>High-confidence phishing overrides your allow-lists.</strong> This one surprises people: mail Defender classifies as high-confidence phishing is quarantined regardless of your allow entries. That is deliberate and correct — but it means a legitimate sender caught by it will not be rescued by an allow entry you type into the Tenant Allow/Block List or a mail flow rule. The only allow that reaches this verdict is one created by reporting the message to Microsoft as clean on the Submissions page. Fix the actual reason as well (usually the sender's own DMARC).</p>
                     <p><strong>OAuth consent phishing.</strong> No malicious link, no attachment. The mail asks the user to authorise an app. The user clicks accept and hands over a token that reads their mail without a password — and never trips your email filter, because nothing malicious was ever delivered. Email security cannot solve this one; consent governance can. I covered the mechanics in <a href="2026-08-13-zero-trust-m365-apps.html">Part 3 of the Zero Trust series</a>.</p>
 
                     <h2 id="sane-setup">The sane SMB setup</h2>
@@ -210,7 +210,7 @@
     "name": "EndlessTech Blog"
   },
   "datePublished": "2026-08-25",
-  "dateModified": "2026-09-05",
+  "dateModified": "2026-12-02",
   "inLanguage": "en",
   "mainEntityOfPage": "https://endlesstech.blog/posts/2026-08-25-defender-for-office-365-smb-setup.html"
 }
