@@ -310,7 +310,7 @@ Get-WindowsAutopilotInfo -Online</code></pre>
     "name": "EndlessTech Blog"
   },
   "datePublished": "2026-09-22",
-  "dateModified": "2026-09-22",
+  "dateModified": "2026-12-02",
   "inLanguage": "en",
   "mainEntityOfPage": "https://endlesstech.blog/posts/2026-09-22-windows-autopilot-v1-vs-v2-technical-guide.html"
 }
@@ -325,7 +325,7 @@ Get-WindowsAutopilotInfo -Online</code></pre>
       "name": "What is the difference between Autopilot V1 and V2?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "classic Autopilot (V1) requires the device's hardware hash to be registered in the tenant before provisioning and supports hybrid join, self-deploying and kiosk scenarios. Device Preparation (V2) needs no pre-registration or hash, supports Microsoft Entra join only, and covers two flows: user-driven for physical devices and automatic mode for Windows 365 Cloud PCs, the latter still in public preview. It applies enforcement after enrollment rather than before."
+        "text": "classic Autopilot (V1) requires the device's hardware hash to be registered in the tenant before provisioning and supports hybrid join, self-deploying and kiosk scenarios. Device Preparation (V2) needs no pre-registration or hash, supports Microsoft Entra join only on physical devices, and covers two flows: user-driven for physical devices and automatic mode for Windows 365 Cloud PCs, generally available since May 2026 except for Windows 365 Reserve. It applies enforcement after enrollment rather than before."
       }
     },
     {
@@ -333,7 +333,7 @@ Get-WindowsAutopilotInfo -Online</code></pre>
       "name": "When must I still use classic Autopilot?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Whenever Hybrid Entra Join is required, because Device Preparation does not support hybrid join at all, and for self-deploying, kiosk or shared-device scenarios with no user assignment. Both are hard constraints."
+        "text": "Whenever a physical device needs Hybrid Entra Join, because Device Preparation does not support hybrid join there (Windows 365 Cloud PCs are the exception), and for self-deploying, kiosk or shared-device scenarios with no user assignment. Both are hard constraints."
       }
     },
     {

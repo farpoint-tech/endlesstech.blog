@@ -116,7 +116,7 @@
                     <p>Some of it never came back. A twenty-year-old payroll database was gone outright. Financial records from 2019 through 2023 were incomplete. Customer order history survived only in fragments. And because the attacker had exfiltrated data before encrypting anything, there was a second cost that doesn't show up on an invoice: explaining to customers why their information had been sitting on someone else's server for three weeks before anyone knew.</p>
 
                     <h2 id="what-changed">What Changed After</h2>
-                    <p>By the end of 2024, the company had migrated all 120 users to Microsoft 365 Business Premium, the same plan declined in 2021, with MFA, Conditional Access, Defender for Endpoint, and Intune rolled out fully. The remaining on-prem servers moved to Azure. Backup became an actual 3-2-1 setup with an immutable cloud copy and monthly restore tests, not a Friday USB drive.</p>
+                    <p>By the end of 2024, the company had migrated all 120 users to Microsoft 365 Business Premium, the same plan declined in 2021, with MFA, Conditional Access, Defender for Business (the endpoint protection included in Business Premium), and Intune rolled out fully. The remaining on-prem servers moved to Azure. Backup became an actual 3-2-1 setup with an immutable cloud copy and monthly restore tests, not a Friday USB drive.</p>
                     <p>They hired an IT team instead of an IT person this time: two people, plus a 24/7 SOC, because the factory runs three shifts and IT problems don't wait for business hours. The full security stack now runs about &euro;95,000 a year, less than what they'd been spending on emergency fixes and my weekend call-outs before the attack.</p>
                     <p>The CFO resigned later that year. The board replaced him with someone who asks questions before cutting things. By December, the company's Secure Score had gone from an estimated 35% to 82%.</p>
 
@@ -208,7 +208,7 @@
     "name": "EndlessTech Blog"
   },
   "datePublished": "2026-11-10",
-  "dateModified": "2026-11-10",
+  "dateModified": "2026-12-02",
   "inLanguage": "en",
   "mainEntityOfPage": "https://endlesstech.blog/posts/2026-11-10-cost-of-ransomware-attack-smb-breakdown.html"
 }
