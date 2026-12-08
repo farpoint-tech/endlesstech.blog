@@ -178,7 +178,7 @@ Content-Type: application/json
                     <h3>Medium term</h3>
                     <ul>
                         <li><strong>Monitor sign-in logs for enumeration patterns</strong> &mdash; high volumes of error <code>50126</code> (invalid username or password) or <code>50053</code> from a single IP are the fingerprint of a spray in progress. <code>50053</code> has two causes &mdash; the account is locked after too many wrong-password attempts, or the sign-in was blocked because it came from an IP address with known malicious activity &mdash; so check the Failure reason column to tell them apart. During a spray you will often see the second.</li>
-                        <li><strong>Use Microsoft Entra ID Protection</strong> to detect leaked credentials, risky sign-ins, impossible travel and its own password spray detection, and feed that risk into Conditional Access. These detections are Premium &mdash; they need Microsoft Entra ID P2.</li>
+                        <li><strong>Use Microsoft Entra ID Protection</strong> to detect leaked credentials, risky sign-ins, atypical travel and password spray, and feed that risk into Conditional Access. The full detections need Microsoft Entra ID P2. The password spray detection only fires after a sprayed password actually matched, so it reports a hit and gives no warning about failed attempts. The impossible travel detection comes from Defender for Cloud Apps and needs that licence on top of P2.</li>
                         <li><strong>Check what is left of basic authentication.</strong> Microsoft has been permanently disabling it in Exchange Online for Outlook, EWS, POP, IMAP, ActiveSync and Remote PowerShell since October 2022, so in most tenants only SMTP AUTH &mdash; on its own retirement timeline &mdash; and non-Exchange legacy clients remain. Verify with the modern authentication settings in the Microsoft 365 admin center and <code>Get-AuthenticationPolicy</code> in Exchange Online PowerShell.</li>
                     </ul>
 
@@ -200,7 +200,7 @@ Content-Type: application/json
                         <dt>Password spraying</dt><dd>Trying one or two common passwords across many accounts, rather than many passwords against one &mdash; low and slow, to stay under lockout thresholds.</dd>
                         <dt>Managed vs Federated domain</dt><dd>A managed domain authenticates directly against Entra ID; a federated domain redirects to an external IdP such as ADFS. OIDC discovery reveals which, guiding the attacker's next move.</dd>
                         <dt>Smart Lockout</dt><dd>Entra ID's adaptive lockout. It keeps separate lockout counters for familiar and unfamiliar sign-in locations, so an attacker gets locked out while the genuine user keeps working. Blocking by IP reputation is a separate, always-on Entra protection that also returns AADSTS50053.</dd>
-                        <dt>Entra ID Protection</dt><dd>Microsoft's risk engine that flags leaked credentials, risky sign-ins and impossible travel, and can feed risk into Conditional Access.</dd>
+                        <dt>Entra ID Protection</dt><dd>Microsoft's risk engine that flags leaked credentials, risky sign-ins and atypical travel, and can feed risk into Conditional Access.</dd>
                     </dl>
                     </section>
 
@@ -213,7 +213,7 @@ Content-Type: application/json
                     <h3>Does enforcing MFA make enumeration harmless?</h3>
                     <p>MFA is the single most important control here, because a valid username plus a correct password still fails without the second factor. It does not stop the enumeration itself, so pair it with blocking legacy authentication (which bypasses MFA) and Smart Lockout to cover the whole path.</p>
                     <h3>Which sign-in log signals point to an enumeration or spray attempt?</h3>
-                    <p>Watch for high volumes of error code <code>50126</code> (invalid username or password) and <code>50053</code> originating from a single IP or a small range, especially spread thinly across many accounts. <code>50053</code> means either the account is locked out or the sign-in came from an IP address with known malicious activity, so read the Failure reason column before you draw a conclusion. Entra ID Protection's risky-sign-in and impossible-travel detections add another layer.</p>
+                    <p>Watch for high volumes of error code <code>50126</code> (invalid username or password) and <code>50053</code> originating from a single IP or a small range, especially spread thinly across many accounts. <code>50053</code> means either the account is locked out or the sign-in came from an IP address with known malicious activity, so read the Failure reason column before you draw a conclusion. Entra ID Protection's risky-sign-in and atypical-travel detections add another layer.</p>
                     </section>
 
                     <hr>
@@ -267,7 +267,7 @@ Content-Type: application/json
       "author": { "@type": "Person", "name": "Philipp Schmidt", "url": "https://easym365.de" },
       "publisher": { "@type": "Organization", "name": "EndlessTech Blog" },
       "datePublished": "2026-08-20",
-      "dateModified": "2026-09-05",
+      "dateModified": "2026-12-02",
       "inLanguage": "en",
       "mainEntityOfPage": "https://endlesstech.blog/posts/2026-08-20-m365-tenant-enumeration-explained.html"
     }
@@ -280,7 +280,7 @@ Content-Type: application/json
         { "@type": "Question", "name": "Can I stop Microsoft 365 tenant enumeration completely?", "acceptedAnswer": { "@type": "Answer", "text": "No. The leak is architectural — federation and B2B guest invitations both need to resolve whether a user exists, so endpoints like GetCredentialType and the login flow keep answering that question. The realistic goal is to make a confirmed username worthless: enforce MFA, block legacy authentication, tune Smart Lockout, add your own banned passwords, and monitor the sign-in logs." } },
         { "@type": "Question", "name": "Is tenant enumeration illegal or an actual attack?", "acceptedAnswer": { "@type": "Answer", "text": "On its own it is reconnaissance, not intrusion — no credentials are used and nothing is accessed. It is the step before password spraying or phishing, which is why stopping the follow-on attack is where your controls matter." } },
         { "@type": "Question", "name": "Does enforcing MFA make enumeration harmless?", "acceptedAnswer": { "@type": "Answer", "text": "MFA is the most important control here because a valid username plus a correct password still fails without the second factor. It does not stop the enumeration itself, so pair it with blocking legacy authentication (which bypasses MFA) and Smart Lockout." } },
-        { "@type": "Question", "name": "Which sign-in log signals point to an enumeration or spray attempt?", "acceptedAnswer": { "@type": "Answer", "text": "High volumes of error code 50126 (invalid username or password) and 50053 from a single IP or small range, spread thinly across many accounts. 50053 means either the account is locked out or the sign-in came from an IP address with known malicious activity, so read the Failure reason column before you draw a conclusion. Entra ID Protection risky-sign-in and impossible-travel detections add another layer." } }
+        { "@type": "Question", "name": "Which sign-in log signals point to an enumeration or spray attempt?", "acceptedAnswer": { "@type": "Answer", "text": "High volumes of error code 50126 (invalid username or password) and 50053 from a single IP or small range, spread thinly across many accounts. 50053 means either the account is locked out or the sign-in came from an IP address with known malicious activity, so read the Failure reason column before you draw a conclusion. Entra ID Protection risky-sign-in and atypical-travel detections add another layer." } }
       ]
     }
     </script>

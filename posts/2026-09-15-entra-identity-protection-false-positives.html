@@ -88,11 +88,11 @@
 
                     <h2 id="dismiss">Why the dismiss button matters more than it sounds</h2>
                     <p>Closing a risky-user case is not cosmetic, but the action matters. Use <strong>Confirm user safe</strong> when the investigation shows the user was safe; Microsoft can use that feedback. Use <strong>Dismiss user risk</strong> only when the risk was real but benign. A user can appear at risk again when new or ongoing linked signals are present, so verify the current risk history rather than assuming a reappearance proves that a dismissal failed.</p>
-                    <p>Dismissing risk is processed asynchronously and can take a few minutes to show up, and risk feedback on detections is processed offline. So do not treat the click as the outcome. Check directly via <code>/identityProtection/riskyUsers/{id}</code> in Microsoft Graph &mdash; the risk reports in Graph require Entra ID P2 &mdash; or open the risky users list in the Microsoft Entra admin center under Protection &gt; Identity Protection &gt; Risky users, and confirm the state actually moved to dismissed or remediated rather than persisting as at risk.</p>
+                    <p>Dismissing risk is processed asynchronously and can take a few minutes to show up, and risk feedback on detections is processed offline. So do not treat the click as the outcome. Check directly via <code>/identityProtection/riskyUsers/{id}</code> in Microsoft Graph &mdash; the risk reports in Graph require Entra ID P2 &mdash; or open the risky users list in the Microsoft Entra admin center under ID Protection &gt; Risky users (Protection &gt; Identity Protection in some tenants and older docs), and confirm the state actually moved to dismissed or remediated rather than persisting as at risk.</p>
 
                     <h2 id="leaked-credentials">Leaked Credentials without independent confirmation</h2>
                     <p>The Leaked Credentials detection is not a loose or partial dataset match. Microsoft validates discovered credential material against the tenant's current valid password hashes and emits the detection only for a confirmed match. It is always high risk because it represents verified credential exposure, not a heuristic signal.</p>
-                    <p>That does not mean every alert proves an attacker used the account, but it does mean the response should be serious: start a secure password reset and review or revoke sessions according to the incident runbook. For hybrid identities, password hash synchronization is required for on-premises password remediation through Entra.</p>
+                    <p>That does not mean every alert proves an attacker used the account, but it does mean the response should be serious: start a secure password reset and review or revoke sessions according to the incident runbook. For hybrid identities, password hash synchronization is required twice over: without it the detection never fires for those users, and only credentials Microsoft finds after PHS is enabled are matched. A cloud password reset through Entra then remediates the risk for on-premises passwords as well.</p>
                     <p>Do not disable the detection merely to reduce queue volume. Improve triage, ownership and automated remediation instead.</p>
 
                     <h2 id="p1-p2">P1 versus P2: what risk detection you actually have</h2>
@@ -201,7 +201,7 @@
     "name": "EndlessTech Blog"
   },
   "datePublished": "2026-10-13",
-  "dateModified": "2026-10-13",
+  "dateModified": "2026-12-02",
   "inLanguage": "en",
   "mainEntityOfPage": "https://endlesstech.blog/posts/2026-09-15-entra-identity-protection-false-positives.html"
 }

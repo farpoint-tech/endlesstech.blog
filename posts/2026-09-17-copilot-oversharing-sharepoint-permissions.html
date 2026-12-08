@@ -91,7 +91,7 @@
                     <p>The risk is not a new attack surface Copilot introduces. It is an existing attack surface Copilot makes practically usable at scale for the first time.</p>
 
                     <h2 id="checking">Checking what is actually overshared</h2>
-                    <p>Microsoft ships a set of data access governance reports for exactly this, in the SharePoint admin center under <strong>Reports &gt; Data access governance</strong>: a site permissions snapshot report, a "Sensitivity label applied to files" report, and activity reports for sharing links and for content shared with "Everyone except external users". SharePoint Advanced Management adds the Content management assessment on top, which surfaces oversized audiences, EEEU usage and broken inheritance in one place. Most tenants have never opened any of it. Before enabling or expanding Copilot:</p>
+                    <p>Microsoft ships a set of data access governance reports for exactly this, in the SharePoint admin center under <strong>Reports &gt; Data access governance</strong>: a site permissions snapshot report, a "Sensitivity label applied to files" report (which needs E5 or G5), and activity reports for sharing links and for content shared with "Everyone except external users". SharePoint Advanced Management adds the Content management assessment on top, which surfaces oversized audiences, EEEU usage and broken inheritance in one place. Most tenants have never opened any of it. Before enabling or expanding Copilot:</p>
                     <ul>
                         <li>Run the data access governance reports and treat any site flagged as "everyone" or "everyone except external users" as a finding requiring a decision, not a default to leave alone. Where a site needs its owner's judgement rather than yours, send a site access review to delegate that decision to them</li>
                         <li>Cross-reference sites holding sensitive content &mdash; HR, finance, legal, exec communications &mdash; against their actual sharing scope, since these disproportionately carry legacy broad grants</li>
@@ -105,14 +105,14 @@
                     <p>A minimum viable set does not need to be exhaustive: General, Confidential and Highly Confidential. Start by manually labelling the individual HR, finance and legal files that need protection. A sensitivity label on a SharePoint site governs the container but does not label files inside it. Manual labelling and basic site labels are not E5-only; automatic file labelling and default labels for document libraries require separate premium entitlements.</p>
 
                     <h2 id="advanced-management">How to use SharePoint Advanced Management as a control layer</h2>
-                    <p>SharePoint Advanced Management needs a qualifying base subscription &mdash; Office 365 E3/E5/A5, Microsoft 365 E1/E3/E5/A5, or a government plan &mdash; plus either at least one assigned Microsoft Copilot licence in the tenant, or the SharePoint Advanced Management Plan 1 add-on on a SharePoint K/P1/P2 subscription. <strong>Microsoft 365 Business Basic, Standard and Premium are not on that base-subscription list</strong>, which is exactly the gap most SMB tenants hit. Microsoft 365 E5 without SAM still reaches the data access governance activity reports, but without snapshot reports, without remedial actions, and capped at 10,000 sites.</p>
-                    <p>Without SharePoint Advanced Management &mdash; the position most Business Premium tenants are in &mdash; you still have the SharePoint admin center's sharing settings, the Active sites list with its sharing column, per-site permission review, and Business Premium sensitivity labels. What you do not get is the tenant-wide oversharing reporting, so the review has to be scoped by hand to the sites that actually hold sensitive content. Data access governance reports are useful where you have them, but they are one layer alongside permissions, labels, DLP and site access reviews.</p>
+                    <p>SharePoint Advanced Management needs a qualifying base subscription &mdash; Office 365 E3/E5/A5, Microsoft 365 E1/E3/E5/A5, or a government plan &mdash; plus either at least one assigned Microsoft Copilot licence in the tenant, or the SharePoint Advanced Management Plan 1 add-on on a SharePoint K/P1/P2 subscription. Microsoft 365 E7 qualifies on its own. <strong>Microsoft 365 Business Basic, Standard and Premium are not on that base-subscription list</strong>, yet a separate Learn page says the SAM features that come with a Copilot licence apply to business customers too, and Copilot Business is sold to those plans. Learn contradicts itself here, so check what the SharePoint admin center actually offers your tenant before you plan around SAM or rule it out. Microsoft 365 E5 without SAM still reaches the data access governance activity reports, but without snapshot reports, without remedial actions, and capped at 10,000 sites.</p>
+                    <p>Without SharePoint Advanced Management &mdash; the position most Business Premium tenants without Copilot are in &mdash; you still have the SharePoint admin center's sharing settings, the Active sites list with its sharing column, per-site permission review, and Business Premium sensitivity labels. What you do not get is the tenant-wide oversharing reporting, so the review has to be scoped by hand to the sites that actually hold sensitive content. Data access governance reports are useful where you have them, but they are one layer alongside permissions, labels, DLP and site access reviews.</p>
 
                     <h2 id="checklist">A readiness checklist that is actually specific</h2>
                     <ol>
                         <li>Run and review the data access governance reports &mdash; start with the site permissions report and the "Shared with Everyone except external users" report &mdash; and resolve or consciously accept every flagged site</li>
                         <li>Deploy a minimum sensitivity label set covering HR, finance and legal content specifically, with the protection settings needed for those labels to matter</li>
-                        <li>Confirm Purview DLP scope covers Copilot interactions &mdash; the policy location is called <em>Microsoft 365 Copilot and Copilot Chat</em>, and it is a separate configuration from mail and file DLP. Check the licence first: DLP that stops Copilot from processing labelled files and emails requires Microsoft 365 E5/A5 or a Purview Suite plan and is not included in Business Premium or E3; only the prompt-level controls are available on every plan</li>
+                        <li>Confirm Purview DLP scope covers Copilot interactions &mdash; the policy location is now called <em>Microsoft Copilot, Copilot Chat, and Copilot Cowork</em>, and it is a separate configuration from mail and file DLP. Check the licence first: DLP that stops Copilot from processing labelled files and emails requires Microsoft 365 E5/A5 or a Purview Suite plan and is not included in Business Premium or E3; only the prompt-level controls are available on every plan. Labelled items the policy blocks can still show up in a response's citations; Copilot just doesn't use their content</li>
                         <li>Audit current SharePoint Advanced Management availability and configuration directly, including data access governance reports, site access reviews and Restricted Content Discovery where appropriate</li>
                         <li>Pilot with a small group before tenant-wide rollout, specifically to catch access patterns the report did not flag</li>
                     </ol>
@@ -132,7 +132,7 @@
                     <dl>
                         <dt>Data access governance (DAG) reports</dt><dd>SharePoint admin center reports under Reports &gt; Data access governance that identify sites with broad or unusual sharing scope, including sharing links and content shared with "Everyone except external users".</dd>
                         <dt>Sensitivity label</dt><dd>A Purview classification that travels with a file and can carry encryption and usage rights. Copilot honours labels as a second layer on top of permissions: permissions decide whether the user reaches the file at all, and the label's encryption then decides whether Copilot may extract from it.</dd>
-                        <dt>SharePoint Advanced Management</dt><dd>A licence-dependent set of SharePoint governance controls, including data access governance reports and site access reviews. Included with an assigned Microsoft Copilot licence, or available as the SAM Plan 1 add-on.</dd>
+                        <dt>SharePoint Advanced Management</dt><dd>A licence-dependent set of SharePoint governance controls, including data access governance reports and site access reviews. Included with an assigned Microsoft Copilot licence or Microsoft 365 E7, or available as the SAM Plan 1 add-on.</dd>
                         <dt>Permission sprawl</dt><dd>The accumulation of broad or forgotten access grants over years of ad hoc sharing decisions — invisible until something makes it searchable.</dd>
                     </dl>
                     </section>
@@ -146,7 +146,7 @@
                     <h3>What is the minimum sensitivity label configuration for Copilot?</h3>
                     <p>Start with General, Confidential and Highly Confidential. Manually label the sensitive files in HR, finance and legal libraries. A label on the site governs the container but does not automatically label its documents. Basic site labels are not E5-only; automatic and default library labelling have separate premium licence requirements.</p>
                     <h3>How should I use SharePoint Advanced Management before Copilot rollout?</h3>
-                    <p>Check the prerequisites first: SAM needs an Office 365 E3/E5/A5, Microsoft 365 E1/E3/E5/A5 or government base subscription plus a Copilot licence or the SAM Plan 1 add-on, so Business Premium tenants do not have it. Where you do, use its data access governance reports and site access reviews alongside permissions, labels and DLP.</p>
+                    <p>Check the prerequisites first: the prerequisites page lists an Office 365 E3/E5/A5, Microsoft 365 E1/E3/E5/A5 or government base subscription plus a Copilot licence or the SAM Plan 1 add-on, or Microsoft 365 E7. Business plans are not on that list, but Learn is not consistent on whether a Copilot Business licence brings SAM to them, so check eligibility in your SharePoint admin center. Where you have it, use its data access governance reports and site access reviews alongside permissions, labels and DLP.</p>
                     <h3>What does a real Copilot readiness checklist for an SMB look like?</h3>
                     <p>Run the data access governance reports if your licence includes them, deploy minimum sensitivity labels for sensitive content, confirm Purview DLP scope covers Copilot interactions, audit Advanced Management settings, and pilot with a small group before full rollout.</p>
                     </section>
@@ -209,7 +209,7 @@
     "name": "EndlessTech Blog"
   },
   "datePublished": "2026-10-15",
-  "dateModified": "2026-10-15",
+  "dateModified": "2026-12-02",
   "inLanguage": "en",
   "mainEntityOfPage": "https://endlesstech.blog/posts/2026-09-17-copilot-oversharing-sharepoint-permissions.html"
 }
@@ -248,7 +248,7 @@
       "name": "How should I use SharePoint Advanced Management before Copilot rollout?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Check the prerequisites first: SAM needs an Office 365 E3/E5/A5, Microsoft 365 E1/E3/E5/A5 or government base subscription plus a Copilot licence or the SAM Plan 1 add-on, so Business Premium tenants do not have it. Where you do, use its data access governance reports and site access reviews alongside permissions, labels and DLP."
+        "text": "Check the prerequisites first: the prerequisites page lists an Office 365 E3/E5/A5, Microsoft 365 E1/E3/E5/A5 or government base subscription plus a Copilot licence or the SAM Plan 1 add-on, or Microsoft 365 E7. Business plans are not on that list, but Learn is not consistent on whether a Copilot Business licence brings SAM to them, so check eligibility in your SharePoint admin center. Where you have it, use its data access governance reports and site access reviews alongside permissions, labels and DLP."
       }
     },
     {

@@ -114,7 +114,7 @@
 
                     <h2 id="access-reviews">Access reviews: a control only if someone actually reviews</h2>
                     <p>Access reviews exist to catch exactly the accumulation that offboarding gaps create. The recurring complaint is that managers asked to approve them click approve without checking, turning a governance control into a compliance artefact that proves a review happened rather than that anyone verified anything.</p>
-                    <p>There are partial technical fixes for that, and most tenants have them switched off. Access reviews can hand the reviewer a recommendation instead of a blank decision: <em>No sign-in within 30 days</em> marks inactive users for denial and shows the last sign-in date, and <em>User-to-Group Affiliation</em> flags users who sit far from the rest of the group in the reporting structure. <em>Justification required</em> forces a written reason for every decision. And <em>If reviewers don't respond</em>, set to <strong>Remove access</strong> or <strong>Take recommendations</strong>, means silence removes access instead of preserving it &mdash; which turns the click-approve reflex into the expensive option. None of that makes a reviewer think, but it changes what happens when they do not. Beyond the settings, shorter review scopes still help &mdash; a specific resource, not "everything this person can touch" &mdash; and so does routing the review to someone closer to the resource than a general manager who does not know what the access is for.</p>
+                    <p>There are partial technical fixes for that, and most tenants have them switched off. Access reviews can hand the reviewer a recommendation instead of a blank decision: <em>No sign-in within 30 days</em> marks inactive users for denial and shows the last sign-in date, and <em>User-to-Group Affiliation</em> flags users who sit far from the rest of the group in the reporting structure. Check the licence first: Microsoft licenses access reviews through Entra ID Governance, and only the older review capabilities, including the inactive-user recommendation, still run on Entra ID P2. User-to-Group Affiliation needs Entra ID Governance. <em>Justification required</em> forces a written reason for every decision. And <em>If reviewers don't respond</em>, set to <strong>Remove access</strong> or <strong>Take recommendations</strong>, means silence removes access instead of preserving it &mdash; which turns the click-approve reflex into the expensive option. None of that makes a reviewer think, but it changes what happens when they do not. Beyond the settings, shorter review scopes still help &mdash; a specific resource, not "everything this person can touch" &mdash; and so does routing the review to someone closer to the resource than a general manager who does not know what the access is for.</p>
 
                     <h2 id="without-governance">What SMBs without Entra ID Governance can build</h2>
                     <p>Lifecycle Workflows automate joiner-mover-leaver natively, but they require Microsoft Entra ID Governance or Entra Suite licensing, which puts them out of reach for many SMB tenants. The realistic alternative is a documented, versioned runbook &mdash; not a mental checklist &mdash; covering the six steps above, triggered by HR notification, with the audit queries run as a monthly spot-check against recent leavers rather than assumed to have worked. It is not automation. It is a process disciplined enough to behave like one.</p>
@@ -146,7 +146,7 @@
                     <h3>What access does a departed employee still have in my tenant?</h3>
                     <p>Check owned objects via Graph (/users/{id}/ownedObjects) for app registrations, groups and Teams they own, not just group memberships. Also review SharePoint and OneDrive sharing links they created, which persist independently of the account's disabled state.</p>
                     <h3>Are Entra ID access reviews actually useful or just theatre?</h3>
-                    <p>They are as useful as the settings you enable. Turn on the decision helpers (No sign-in within 30 days, User-to-Group Affiliation), require a written justification, and set "If reviewers don't respond" to Remove access — then an unchecked review defaults to removal rather than renewal. Scoping reviews narrowly to a specific resource and routing them to someone close to that resource still improves the odds the decision is real.</p>
+                    <p>They are as useful as the settings you enable. Turn on the decision helpers (No sign-in within 30 days, plus User-to-Group Affiliation if you have Entra ID Governance), require a written justification, and set "If reviewers don't respond" to Remove access — then an unchecked review defaults to removal rather than renewal. Scoping reviews narrowly to a specific resource and routing them to someone close to that resource still improves the odds the decision is real.</p>
                     <h3>How do I audit ex-employee access across Microsoft 365?</h3>
                     <p>Query group and role membership plus owned objects via Microsoft Graph directly rather than trusting the offboarding log, check sign-in logs for post-departure activity, and review external sharing links the user created.</p>
                     </section>
@@ -212,7 +212,7 @@
     "name": "EndlessTech Blog"
   },
   "datePublished": "2026-10-06",
-  "dateModified": "2026-10-06",
+  "dateModified": "2026-12-02",
   "inLanguage": "en",
   "mainEntityOfPage": "https://endlesstech.blog/posts/2026-09-10-m365-offboarding-automation-lifecycle.html"
 }
@@ -243,7 +243,7 @@
       "name": "Are Entra ID access reviews actually useful or just theatre?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "They are as useful as the settings you enable. Turn on the decision helpers (No sign-in within 30 days, User-to-Group Affiliation), require a written justification, and set \"If reviewers don't respond\" to Remove access \u2014 then an unchecked review defaults to removal rather than renewal. Scoping reviews narrowly to a specific resource and routing them to someone close to that resource still improves the odds the decision is real."
+        "text": "They are as useful as the settings you enable. Turn on the decision helpers (No sign-in within 30 days, plus User-to-Group Affiliation if you have Entra ID Governance), require a written justification, and set \"If reviewers don't respond\" to Remove access \u2014 then an unchecked review defaults to removal rather than renewal. Scoping reviews narrowly to a specific resource and routing them to someone close to that resource still improves the odds the decision is real."
       }
     },
     {

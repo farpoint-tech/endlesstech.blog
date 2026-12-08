@@ -108,7 +108,7 @@
                         <figcaption>One reauthentication opens the window; every activation inside it inherits the claim, across Entra roles, Azure resource roles and PIM for Groups.</figcaption>
                     </figure>
 
-                    <p>The instinctive fix is to set sign-in frequency to <em>Every time</em> on the Conditional Access policy behind the authentication context. It is still the right setting, and the tightest documented window available, but it does not do what the name suggests. Learn documents a clock-skew tolerance for it, and that tolerance is explicitly cross-policy:</p>
+                    <p>The instinctive fix is to set sign-in frequency to <em>Every time</em> on the Conditional Access policy behind the authentication context. It is still the setting Microsoft recommends for PIM activation, but it does not do what the name suggests. Learn also documents a newer control, <em>Every time strict</em> (preview), with a 10-second freshness window. It only works for applications whose own session logic requests a new token for the sensitive action, and Microsoft warns against applying it to Office 365 apps, so it is no drop-in replacement here. Learn documents a clock-skew tolerance for it, and that tolerance is explicitly cross-policy:</p>
                     <blockquote>The system accounts for five minutes of clock skew when every time is selected in policy, so users aren't prompted more often than once every five minutes. If the user completes MFA in the last 5 minutes and encounters another Conditional Access policy that requires reauthentication, we don't prompt the user.</blockquote>
                     <p>So <em>Every time</em> means at most once every five minutes, across policies. Learn also describes it as forcing full reauthentication <em>when the session is evaluated</em>, and if no new token is requested, no evaluation happens. Whether the PIM timer runs before or after the Conditional Access evaluation is not documented, and the evaluation order decides the outcome.</p>
                     <p>The window itself is platform behaviour rather than policy. The Graph resource that models the authentication-context rule on a role policy exposes only <code>claimValue</code>, <code>id</code>, <code>isEnabled</code> and <code>target</code>. No timer to shorten, no flag to disable. The same resource confirms a role binds to exactly one context claim value, so you cannot stack two contexts on one role to force a second evaluation.</p>
@@ -127,7 +127,7 @@
                     <p>Two questions stayed open after a full pass through the documentation. Whether <em>Every time</em> forces an evaluation the PIM timer would otherwise skip is undocumented; the only Learn text tying session controls to authentication-context token issuance covers sign-in frequency <em>by interval</em> and leaves <em>Every time</em> unaddressed. Whether it prevents strength and frequency from decoupling is equally undocumented. The only empirical data point is a TechCommunity thread from January 2025 describing this exact setup, where the author reports the behaviour as unpredictable and browser-dependent, with observed windows of twenty minutes, an hour, and none at all. No Microsoft engineer replied. Forum evidence proves nothing, but it puts a question mark on the fixed 10-minute figure too.</p>
 
                     <h2 id="service-principals">PIM for service principals is a separate, immature story</h2>
-                    <p>Most PIM tooling assumes a human activating a role. Service principals and privileged service accounts need the same time-bound treatment, but there is no native "eligible" activation flow for a service principal the way there is for a user. Service principals with standing application permissions stay standing &mdash; exactly the persistence risk PIM was built to close for humans. It matters most where it is least covered: automation accounts holding Global Administrator or Application Administrator rights that run unattended.</p>
+                    <p>Most PIM tooling assumes a human activating a role. Service principals and privileged service accounts need the same time-bound treatment, but there is no native "eligible" activation flow for a classic service principal the way there is for a user. The exception is a preview that lets agents and agent identities hold eligible Azure resource role and app role assignments, which currently requires Microsoft 365 E7. Service principals with standing application permissions stay standing &mdash; exactly the persistence risk PIM was built to close for humans. It matters most where it is least covered: automation accounts holding Global Administrator or Application Administrator rights that run unattended.</p>
 
                     <h2 id="without-p2">What SMBs without P2 actually have</h2>
                     <p>First check whether PIM is actually out of reach: the Microsoft Entra ID Governance add-on runs on top of P1 and licenses PIM per eligible user, so a Business Premium tenant has a path that does not involve E5. If that is not an option, the fallback is not "no governance" &mdash; it is manual governance done consistently. That means no standing Global Administrator assignments beyond the two emergency access accounts Microsoft recommends, a quarterly review of role assignments through the Entra admin center or the Graph <code>roleManagement</code> endpoints, and documented sign-off on who holds which privileged role and why. Slower, and dependent on someone actually doing it. But it is a real control, and better than assuming a licence you do not have is protecting you.</p>
@@ -162,7 +162,7 @@
                     <h3>Does PIM skip the authentication prompt for a second role activation?</h3>
                     <p>Microsoft documents a 10-minute reauthentication window: after a user reauthenticates for one role activation, activating another role inside that window does not prompt again. The window spans Entra ID roles, Azure resource roles and PIM for Groups, so a lower-tier activation can open it for a higher-tier one.</p>
                     <h3>Does sign-in frequency set to Every time override the PIM 10-minute window?</h3>
-                    <p>No documentation says it does. Every time carries its own documented five-minute clock-skew tolerance that applies across policies, and it forces reauthentication only when the session is actually evaluated. It remains the tightest available setting, but it is not a guarantee of a prompt at every activation.</p>
+                    <p>No documentation says it does. Every time carries its own documented five-minute clock-skew tolerance that applies across policies, and it forces reauthentication only when the session is actually evaluated. It remains the recommended setting for PIM activation, but it is not a guarantee of a prompt at every activation.</p>
                     <h3>Do I need Entra ID P2 for Privileged Identity Management?</h3>
                     <p>Not necessarily as a full P2 seat. Microsoft lists two valid licences for PIM: Entra ID P2, which is included in Microsoft 365 E5, and Microsoft Entra ID Governance, an add-on whose only prerequisite is a product carrying the Entra ID P1 service plan &mdash; Microsoft 365 Business Premium qualifies. Licences are needed for the users who hold eligible or time-bound assignments, who approve activations, and who run or are covered by access reviews, not for the whole tenant. A Business Premium tenant can also pick up Entra ID P2 through the Microsoft Defender Suite for Business Premium add-on.</p>
                     <h3>How do I automate PIM role activation with PowerShell?</h3>
@@ -232,7 +232,7 @@
     "name": "EndlessTech Blog"
   },
   "datePublished": "2026-09-23",
-  "dateModified": "2026-09-23",
+  "dateModified": "2026-12-02",
   "inLanguage": "en",
   "mainEntityOfPage": "https://endlesstech.blog/posts/2026-09-03-entra-pim-authentication-context.html"
 }
@@ -263,7 +263,7 @@
       "name": "Does sign-in frequency set to Every time override the PIM 10-minute window?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No documentation says it does. Every time carries its own documented five-minute clock-skew tolerance that applies across policies, and it forces reauthentication only when the session is actually evaluated. It remains the tightest available setting, but it is not a guarantee of a prompt at every activation."
+        "text": "No documentation says it does. Every time carries its own documented five-minute clock-skew tolerance that applies across policies, and it forces reauthentication only when the session is actually evaluated. It remains the recommended setting for PIM activation, but it is not a guarantee of a prompt at every activation."
       }
     },
     {

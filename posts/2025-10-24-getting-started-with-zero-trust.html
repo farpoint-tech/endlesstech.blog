@@ -289,7 +289,7 @@
 
                     <p><strong>Phase 1:</strong> Deploy Defender for Identity sensors on all domain controllers. Enable Entra Connect with Password Hash Sync. This gives you leaked-credential detection (Entra ID Protection compares hashes against known-breached credentials) and attack-path visibility across hybrid identity. The detection itself works with Entra ID Free and P1 as long as password hash sync is on; acting on it automatically with a risk-based Conditional Access policy is what needs Entra ID P2 or the Microsoft Entra Suite.</p>
 
-                    <p><strong>Phase 2:</strong> If running Azure workloads, enable Defender for Cloud with at minimum the Foundational CSPM plan and Defender for Servers Plan 2. Foundational CSPM stays free, but since 27 October 2026 new Azure subscriptions have to opt in&mdash;it is no longer on by default, so check every new subscription. Configure Azure Policy to enforce tagging, allowed regions, and required encryption.</p>
+                    <p><strong>Phase 2:</strong> If running Azure workloads, enable Defender for Cloud with at minimum the Foundational CSPM plan and Defender for Servers Plan 2. Foundational CSPM is free and turned on by default once Defender for Cloud is enabled on a subscription; Defender for Servers is a paid plan you switch on yourself. Configure Azure Policy to enforce tagging, allowed regions, and required encryption.</p>
 
                     <p><strong>Phase 3:</strong> For multi-cloud (AWS, GCP), use Azure Arc to onboard external servers and Defender for Cloud to apply consistent security posture management across all environments.</p>
 
@@ -410,7 +410,7 @@
                             </tr>
                             <tr>
                                 <td>Purview Information Protection (auto-labeling)</td>
-                                <td>M365 E5 Compliance or E5</td>
+                                <td>Microsoft Purview Suite (formerly M365 E5 Compliance) or M365 E5</td>
                             </tr>
                             <tr>
                                 <td>Defender for Cloud Apps (full CASB)</td>
@@ -418,7 +418,7 @@
                             </tr>
                             <tr>
                                 <td>Entra Internet/Private Access (SASE)</td>
-                                <td>Separate Entra Suite or standalone licenses</td>
+                                <td>Entra Suite, Microsoft 365 E7, or standalone Entra Internet Access / Private Access licenses</td>
                             </tr>
                         </tbody>
                     </table>
@@ -628,7 +628,7 @@
       "author": { "@type": "Person", "name": "Philipp Schmidt", "url": "https://easym365.de" },
       "publisher": { "@type": "Organization", "name": "EndlessTech Blog" },
       "datePublished": "2025-10-24",
-      "dateModified": "2026-09-05",
+      "dateModified": "2026-12-02",
       "mainEntityOfPage": "https://endlesstech.blog/posts/2025-10-24-getting-started-with-zero-trust.html"
     }
     </script>

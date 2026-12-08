@@ -94,7 +94,7 @@
 
                     <ul>
                         <li><strong>Security Posture Assessment:</strong> Evaluates your Microsoft 365 environment for best-practice configurations (e.g., MFA, alerting, data loss prevention).</li>
-                        <li><strong>Real-Time Monitoring:</strong> Your score updates in real time as you make changes, and Secure Score syncs daily for achieved points. Two categories lag much longer: Microsoft Entra recommendation states refresh weekly, Microsoft Teams recommendation states monthly.</li>
+                        <li><strong>Real-Time Monitoring:</strong> Your score updates in real time as you make changes, and Secure Score syncs daily for achieved points. Microsoft Entra and Microsoft Teams recommendation states update when the configuration changes, and are additionally refreshed weekly (Entra) and monthly (Teams).</li>
                         <li><strong>Actionable Recommendations:</strong> Each recommended action is worth 10 points or less, and most are scored in a binary fashion — you get all the points or none. Others are scored as a percentage of the total configuration, so protecting 50 of 100 users with MFA gets you half.</li>
                         <li><strong>Benchmarking:</strong> Compare your score to industry averages and similar organizations.</li>
                     </ul>
@@ -143,7 +143,7 @@
 
                     <h3>Quick Wins:</h3>
                     <ul>
-                        <li>Turn on security defaults if you have no Conditional Access yet — it awards full points for three recommended actions at once: "Ensure all users can complete multifactor authentication" (9 points), "Require MFA for administrative roles" (10 points), and "Enable policy to block legacy authentication" (7 points). If you already run the equivalent Conditional Access policies, set the sign-in risk and user risk actions to <em>Resolved through alternative mitigation</em> instead of stacking both.</li>
+                        <li>Turn on security defaults if you have no Conditional Access yet — it awards full points for three recommended actions at once: "Ensure all users can complete multifactor authentication" (9 points), "Require MFA for administrative roles" (10 points), and "Enable policy to block legacy authentication" (7 points). With security defaults on, Microsoft recommends setting the sign-in risk policy and user risk policy actions to <em>Resolved through alternative mitigation</em> rather than building those policies on top.</li>
                         <li>Enable multi-factor authentication (MFA) for all users</li>
                         <li>Restrict external calendar sharing</li>
                         <li>Review and limit third-party app integrations</li>
@@ -177,7 +177,7 @@
                     <p>Many high-impact actions — enabling MFA, blocking legacy authentication, restricting external sharing — are available in every Microsoft 365 plan. Device compliance and endpoint protection are covered by Microsoft 365 Business Premium, which includes Intune Plan 1 and Defender for Business. <strong>Risk-based Conditional Access is not.</strong> It depends on Microsoft Entra ID Protection, which needs Microsoft Entra ID <strong>P2</strong> — available in Microsoft 365 E5, the Microsoft Entra Suite, or the Microsoft Defender Suite for Business Premium add-on. Business Premium includes only Entra ID P1. This is the single most common licensing mistake I see on this topic.</p>
 
                     <h3>How often does Secure Score update?</h3>
-                    <p>Your score updates in real time, and Secure Score syncs daily to pick up achieved points. Two categories lag far longer than a day: Microsoft Entra recommendation states refresh weekly, and Microsoft Teams recommendation states refresh monthly. So give those a week or a month before assuming something did not register.</p>
+                    <p>Your score updates in real time, and Secure Score syncs daily to pick up achieved points. Microsoft Entra and Microsoft Teams recommendation states update when the configuration changes, and are additionally refreshed weekly (Entra) and monthly (Teams). Completed actions can take 24 to 48 hours to show in the score.</p>
 
                     <hr>
 
@@ -218,7 +218,7 @@
       "@type": "Article",
       "headline": "Microsoft Secure Score for SMBs: Boost Cyber Defense",
       "datePublished": "2025-11-15",
-      "dateModified": "2026-09-05",
+      "dateModified": "2026-12-02",
       "author": {
         "@type": "Person",
         "name": "Philipp Schmidt",
@@ -266,7 +266,7 @@
           "name": "How often does Secure Score update?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your score updates in real time, and Secure Score syncs daily for achieved points. Two categories lag much longer: Microsoft Entra recommendation states refresh weekly, and Microsoft Teams recommendation states refresh monthly. Give those a week or a month before assuming something did not register."
+            "text": "Your score updates in real time, and Secure Score syncs daily for achieved points. Microsoft Entra and Microsoft Teams recommendation states update when the configuration changes, and are additionally refreshed weekly (Entra) and monthly (Teams). Completed actions can take 24 to 48 hours to show in the score."
           }
         }
       ]

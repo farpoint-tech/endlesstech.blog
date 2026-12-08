@@ -136,7 +136,7 @@ Clear-PnPRecycleBinItem -Force</code></pre>
 
                     <p>For that, Microsoft provides <a href="https://learn.microsoft.com/en-us/sharepoint/trim-versions" target="_blank" rel="noopener noreferrer">version trimming via PowerShell</a>, targeting whole sites, individual libraries, or OneDrive accounts. Be aware of what you are doing here: <strong>trimmed versions bypass the recycle bin and are unrecoverable</strong>. No undo, no second stage, nothing &mdash; unless the data was previously backed up with Microsoft 365 Backup or a comparable solution. Run the documented what-if analysis first, trim second, and document the decision &mdash; especially in environments with compliance requirements.</p>
 
-                    <p>Two constraints before you plan this in. Tenant-wide trimming needs a <strong>SharePoint Advanced Management</strong> or <strong>Copilot</strong> licence, allows only one job per tenant at a time, and skips read-only, locked and archived sites. And trimming does <strong>not</strong> touch the Preservation Hold Library &mdash; the original copies there are preserved regardless, so if the PHL is your problem, this is not your fix.</p>
+                    <p>Two constraints before you plan this in. Tenant-wide trimming is still in public preview and needs a <strong>SharePoint Advanced Management</strong> or <strong>Copilot</strong> licence, allows only one job per tenant at a time, and skips read-only, locked and archived sites. And trimming does <strong>not</strong> touch the Preservation Hold Library &mdash; the original copies there are preserved regardless, so if the PHL is your problem, this is not your fix.</p>
 
                     <h2 id="archive-instead-of-delete">4. Archive Inactive Sites Instead of Deleting Them</h2>
 
@@ -174,7 +174,7 @@ Clear-PnPRecycleBinItem -Force</code></pre>
                         <li><strong>Know your formula:</strong> 1 TB + 10 GB per eligible licence purchased, pooled tenant-wide (F plans contribute base storage only). Versions, the first-stage recycle bin and the PHL all count against it.</li>
                         <li><strong>Biggest wins first:</strong> sort sites by storage usage, not just by last activity &mdash; then delete, archive, or clean up in that order.</li>
                         <li><strong>The first-stage recycle bin holds space; the second stage does not</strong> (deleted subsites excepted). Items stay recoverable for 93 days &mdash; purge the first stage manually after large cleanups, but coordinate with site owners.</li>
-                        <li><strong>Automatic version history limits are forward-looking only.</strong> Existing version bloat needs trimming; trimming is permanent, needs SharePoint Advanced Management or Copilot at tenant level, and never touches the PHL.</li>
+                        <li><strong>Automatic version history limits are forward-looking only.</strong> Existing version bloat needs trimming; trimming is permanent, needs SharePoint Advanced Management or Copilot at tenant level (still a public preview there), and never touches the PHL.</li>
                         <li><strong>Microsoft 365 Archive</strong> takes inactive sites out of your quota without deleting anything.</li>
                         <li><strong>Audit your retention policies.</strong> The Preservation Hold Library is where forgotten holds go to eat terabytes.</li>
                         <li>With <strong>pay-as-you-go storage billing</strong> now available, unmanaged bloat is no longer just a technical debt &mdash; it is a recurring cost.</li>
@@ -241,7 +241,7 @@ Clear-PnPRecycleBinItem -Force</code></pre>
       "author": { "@type": "Person", "name": "Philipp Schmidt", "url": "https://easym365.de" },
       "publisher": { "@type": "Organization", "name": "EndlessTech Blog" },
       "datePublished": "2026-07-17",
-      "dateModified": "2026-09-05",
+      "dateModified": "2026-12-02",
       "mainEntityOfPage": "https://endlesstech.blog/posts/2026-07-17-optimize-sharepoint-online-storage.html"
     }
     </script>
