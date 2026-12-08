@@ -6,13 +6,21 @@
     <description>Practical Microsoft 365 security guides, Zero Trust strategies, and Intune tips for SMBs. By Philipp Schmidt.</description>
     <language>en</language>
     <managingEditor>philippschmidt3010@gmail.com (Philipp Schmidt)</managingEditor>
-    <lastBuildDate>Tue, 10 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://endlesstech.blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://endlesstech.blog/assets/images/logo.webp</url>
       <title>EndlessTech Blog</title>
       <link>https://endlesstech.blog/</link>
     </image>
+
+    <item>
+      <title>Windows Autopilot Local Admin: Which Setting Actually Wins</title>
+      <link>https://endlesstech.blog/posts/2026-12-08-autopilot-local-administrator-entra-setting.html</link>
+      <guid>https://endlesstech.blog/posts/2026-12-08-autopilot-local-administrator-entra-setting.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Entra adds the user to local Administrators, Autopilot removes them again. Which profile wins, the combo that skips provisioning, and how to audit it.</description>
+    </item>
 
     <item>
       <title>Cost of a Ransomware Attack for a Small Business: A Line-by-Line Breakdown</title>
