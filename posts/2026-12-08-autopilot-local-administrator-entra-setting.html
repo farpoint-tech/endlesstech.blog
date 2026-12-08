@@ -63,9 +63,9 @@
             <section class="post-full-content">
                 <div class="post-content">
 
-                    <p>A tenant handover, forty new notebooks, and a helpdesk that could not install a printer driver on any of them. The Entra setting looked right. <em>Registering user is added as local administrator on the device during Microsoft Entra join</em> was set to <strong>All</strong>, verified twice, screenshot in the ticket. Every device still came up with the first user as a standard account, with no error in OOBE and nothing in the Intune deployment report that pointed at a cause.</p>
+                    <p>Picture a tenant handover: forty new notebooks, and a helpdesk that cannot install a printer driver on any of them. The Entra setting looks right. <em>Registering user is added as local administrator on the device during Microsoft Entra join</em> is set to <strong>All</strong>, verified twice, screenshot in the ticket. Every device still comes up with the first user as a standard account, with no error in OOBE and nothing in the Intune deployment report that points at a cause.</p>
 
-                    <p>The answer was a deployment profile created two years earlier with <em>User account type: Standard</em>. That part is unremarkable. What is worth an article is the mechanism underneath: the two settings are not competing votes on the same question, the widely repeated explanation of the order is wrong, and one particular combination does something considerably worse than granting the wrong rights.</p>
+                    <p>In this scenario, the cause is a deployment profile created two years earlier with <em>User account type: Standard</em>. That part is unremarkable. What is worth an article is the mechanism underneath: the two settings are not competing votes on the same question, the widely repeated explanation of the order is wrong, and one particular combination does something considerably worse than granting the wrong rights.</p>
 
                     <div class="post-tldr">
                         <h2>In short</h2>
@@ -186,7 +186,7 @@ Get-AutopilotDiagnostics -CABFile C:\temp\autopilot-logs.cab</code></pre>
 
                     <h2 id="which-profile">Which profile wins</h2>
 
-                    <p>Back to the forty notebooks. The old profile did not win because someone had promoted it, and the two enrollment technologies resolve conflicts in completely different ways.</p>
+                    <p>Back to the forty notebooks. The old profile does not win because someone has promoted it, and the two enrollment technologies resolve conflicts in completely different ways.</p>
 
                     <p><strong>Classic Autopilot deployment profiles have no priority list.</strong> Microsoft's rule: if a group is assigned to multiple Windows Autopilot profiles, the device receives the <em>oldest created profile</em> to resolve the conflict. If no other profile applies and a default profile exists, meaning any Autopilot profile assigned to all devices, that default is applied. A device in a security group with no profile assignment also receives the default profile targeted at all devices.</p>
 
