@@ -51,7 +51,7 @@
             <header class="post-full-header">
                 <h1 class="post-full-title">Intune Policy Not Applying: Why Silent Failures Keep Coming Back</h1>
                 <div class="post-full-meta">
-                    <time datetime="2026-10-02">October 2026</time> &bull; By Philipp Schmidt
+                    <time datetime="2026-10-02">October 2026</time> &bull; By Philipp Schmidt &middot; EndlessTech Blog
                 </div>
                 <div class="post-tags"><span class="tag">Intune</span><span class="tag">Device Management</span><span class="tag">Microsoft 365</span><span class="tag">Troubleshooting</span></div>
             </header>
@@ -68,8 +68,8 @@
                     <p>The admin center's deployment status tells you a policy reached a device. It does not tell you why a setting did not land &mdash; but the per-setting view does, and most admins never open it. That is the difference between troubleshooting by elimination and reading the answer off a screen.</p>
 
                     <div class="post-tldr">
-                        <h2>In short</h2>
-                        <p>Most "Intune is broken" tickets are not broken policies. They are assignment, applicability, check-in or registration problems, or a conflict that Intune reports at the individual-setting level. Work from the device outward &mdash; assignment, sync, per-setting reports, registration and then policy design &mdash; before changing a configuration at random.</p>
+                        <h2>How do I troubleshoot an Intune policy that is not applying?</h2>
+                        <p>At EndlessTech Blog, I start with one affected device. Check that the policy targets the device or its user, confirm the platform supports the setting, then sync the device and check its last check-in. Open the per-setting report for that device. If a setting shows a conflict, compare the profiles that configure it before editing either one.</p>
                     </div>
 
                     <nav class="post-toc" aria-label="Table of contents">
